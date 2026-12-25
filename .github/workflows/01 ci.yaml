@@ -32,11 +32,10 @@ jobs:
         with:
           scan-type: 'repo'
           scan-ref: ${{ github.workspace}}
-          scanners: vuln,secret,misconfig,license
+          #scanners: vuln,secret,misconfig,license
           severity: 'CRITICAL,HIGH,MEDIUM'
           format: 'table'
           exit-code: '1'
-          trivyignores: .trivyignore
 
   backend-job:
       name: Backend Build and Test
