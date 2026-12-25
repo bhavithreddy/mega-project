@@ -14,7 +14,7 @@ set -e
 REGION="ap-south-1"
 
 # Cluster name from metadata.name in eks-config.yaml.
-CLUSTER_NAME="cwvj-mega-demo-eks"
+CLUSTER_NAME="ybr-mega-demo-eks"
 
 # Find the VPC created by eksctl for this cluster.
 VPC_ID=$(aws ec2 describe-vpcs \
@@ -41,7 +41,7 @@ DEVOPS_PUBLIC_SUBNET_A_ID=$(aws ec2 create-subnet \
   --vpc-id "$VPC_ID" \
   --cidr-block 192.168.128.0/27 \
   --availability-zone ap-south-1a \
-  --tag-specifications 'ResourceType=subnet,Tags=[{Key=Name,Value=cwvj-mega-demo-devops-public-a},{Key=owner,Value=cloudwithvarjosh},{Key=project,Value=cwvj-mega-demo},{Key=purpose,Value=github-actions-mega-project},{Key=managed-by,Value=manual}]' \
+  --tag-specifications 'ResourceType=subnet,Tags=[{Key=Name,Value=ybr-mega-demo-devops-public-a},{Key=owner,Value=bhavithreddy},{Key=project,Value=ybr-mega-demo},{Key=purpose,Value=github-actions-mega-project},{Key=managed-by,Value=manual}]' \
   --query 'Subnet.SubnetId' \
   --output text)
 
@@ -51,7 +51,7 @@ DEVOPS_PUBLIC_SUBNET_B_ID=$(aws ec2 create-subnet \
   --vpc-id "$VPC_ID" \
   --cidr-block 192.168.128.32/27 \
   --availability-zone ap-south-1b \
-  --tag-specifications 'ResourceType=subnet,Tags=[{Key=Name,Value=cwvj-mega-demo-devops-public-b},{Key=owner,Value=cloudwithvarjosh},{Key=project,Value=cwvj-mega-demo},{Key=purpose,Value=github-actions-mega-project},{Key=managed-by,Value=manual}]' \
+  --tag-specifications 'ResourceType=subnet,Tags=[{Key=Name,Value=ybr-mega-demo-devops-public-b},{Key=owner,Value=bhavithreddy},{Key=project,Value=ybr-mega-demo},{Key=purpose,Value=github-actions-mega-project},{Key=managed-by,Value=manual}]' \
   --query 'Subnet.SubnetId' \
   --output text)
 
@@ -83,7 +83,7 @@ DB_PRIVATE_SUBNET_A_ID=$(aws ec2 create-subnet \
   --vpc-id "$VPC_ID" \
   --cidr-block 192.168.128.64/27 \
   --availability-zone ap-south-1a \
-  --tag-specifications 'ResourceType=subnet,Tags=[{Key=Name,Value=cwvj-mega-demo-db-private-a},{Key=owner,Value=cloudwithvarjosh},{Key=project,Value=cwvj-mega-demo},{Key=purpose,Value=github-actions-mega-project},{Key=managed-by,Value=manual}]' \
+  --tag-specifications 'ResourceType=subnet,Tags=[{Key=Name,Value=ybr-mega-demo-db-private-a},{Key=owner,Value=bhavithreddy},{Key=project,Value=ybr-mega-demo},{Key=purpose,Value=github-actions-mega-project},{Key=managed-by,Value=manual}]' \
   --query 'Subnet.SubnetId' \
   --output text)
 
@@ -93,7 +93,7 @@ DB_PRIVATE_SUBNET_B_ID=$(aws ec2 create-subnet \
   --vpc-id "$VPC_ID" \
   --cidr-block 192.168.128.96/27 \
   --availability-zone ap-south-1b \
-  --tag-specifications 'ResourceType=subnet,Tags=[{Key=Name,Value=cwvj-mega-demo-db-private-b},{Key=owner,Value=cloudwithvarjosh},{Key=project,Value=cwvj-mega-demo},{Key=purpose,Value=github-actions-mega-project},{Key=managed-by,Value=manual}]' \
+  --tag-specifications 'ResourceType=subnet,Tags=[{Key=Name,Value=ybr-mega-demo-db-private-b},{Key=owner,Value=bhavithreddy},{Key=project,Value=ybr-mega-demo},{Key=purpose,Value=github-actions-mega-project},{Key=managed-by,Value=manual}]' \
   --query 'Subnet.SubnetId' \
   --output text)
 
@@ -101,7 +101,7 @@ DB_PRIVATE_SUBNET_B_ID=$(aws ec2 create-subnet \
 DB_PRIVATE_ROUTE_TABLE_ID=$(aws ec2 create-route-table \
   --region "$REGION" \
   --vpc-id "$VPC_ID" \
-  --tag-specifications 'ResourceType=route-table,Tags=[{Key=Name,Value=cwvj-mega-demo-db-private-rt},{Key=owner,Value=cloudwithvarjosh},{Key=project,Value=cwvj-mega-demo},{Key=purpose,Value=github-actions-mega-project},{Key=managed-by,Value=manual}]' \
+  --tag-specifications 'ResourceType=route-table,Tags=[{Key=Name,Value=ybr-mega-demo-db-private-rt},{Key=owner,Value=bhavithreddy},{Key=project,Value=ybr-mega-demo},{Key=purpose,Value=github-actions-mega-project},{Key=managed-by,Value=manual}]' \
   --query 'RouteTable.RouteTableId' \
   --output text)
 

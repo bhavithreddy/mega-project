@@ -1,22 +1,12 @@
 # GitHub Actions Mega Project: Build a Production-Grade CI/CD & DevSecOps Pipeline
 
-## Video reference for this lecture is the following:
 
-[![Watch the video](https://img.youtube.com/vi/mQ6fDNj6wIM/maxresdefault.jpg)](https://www.youtube.com/watch?v=mQ6fDNj6wIM&ab_channel=CloudWithVarJosh)
 
 ---
 
 ## ⭐ Support the Project  
 
 If this **repository** helps you, give it a ⭐ to show your support and help others discover it! 
-
----
-
-## Need Personalized Guidance on Cloud & DevOps?
-
-Whether you're starting your Cloud & DevOps journey, preparing for interviews, pursuing certifications, designing cloud architectures, enhancing your resume, or planning your next career move, I'm here to help. Book a personalized 1:1 mentoring session tailored to your goals.
-
-👉 **[Book a 1:1 Mentoring Session](https://topmate.io/cloudwithvarjosh)**
 
 ---
 
@@ -79,26 +69,7 @@ By the end of this project, our application changes will follow this release pro
 
 The project is designed to demonstrate how these individual components work together to establish a **secure, traceable, and controlled software delivery process**, with GitHub Actions at its core.
 
----
-
-## Pre-requisites for this lecture
-
-You should be familiar with the following concepts before starting this lecture. You do **not** need expert-level knowledge, but a basic understanding of the technologies used in this project will make the DevSecOps and deployment flow much easier to follow.
-
-| Topic | What you should know | Resources |
-|---|---|---|
-| **Git & GitHub** | Commits, branching, merging, rebasing, Pull Requests, code reviews, remote repositories, and basic production Git workflows | **YouTube:** [Git YouTube Playlist](https://www.youtube.com/playlist?list=PLmPit9IIdzwT6nq8hIuf7MBcPVzw3cX3K) <br> **GitHub:** [Git Masterclass](https://github.com/CloudWithVarJosh/Git-Masterclass) |
-| **Modern SDLC & CI/CD** | How software moves from **development → build → test → quality/security checks → environment promotion → deployment** | **YouTube:** [Modern SDLC Explained](https://youtu.be/imEHsgvJbYo) <br> **GitHub:** [Modern SDLC Notes](https://github.com/CloudWithVarJosh/Jenkins-Basics-To-Production/tree/main/Day%2001) <br><br> **YouTube:** [CI/CD Explained](https://www.youtube.com/watch?v=szPE1NKc614&ab_channel=CloudWithVarJosh) <br> **GitHub:** [CI/CD & Branching Strategies](https://github.com/CloudWithVarJosh/Jenkins-Basics-To-Production/tree/main/Day%2002) |
-| **GitHub Actions** | GitHub Actions fundamentals, workflows, jobs, steps, actions, runners, triggers, secrets, variables, and basic CI/CD workflows | **YouTube:** [GitHub Actions Playlist](https://www.youtube.com/playlist?list=PLmPit9IIdzwThF00pAAvktjkVtL7APhD5) <br> **GitHub:** [GitHub Actions: Basics to Production](https://github.com/CloudWithVarJosh/GitHub-Actions-Basics-To-Production) |
-| **Maven** | Maven build lifecycle, dependency management, running tests, and generating build and coverage reports | **YouTube:** [Maven Tutorial for DevOps](https://www.youtube.com/watch?v=3OKc5y_3wMM&ab_channel=CloudWithVarJosh) <br> **GitHub:** [Maven Lecture Notes](https://github.com/CloudWithVarJosh/YouTube-Standalone-Lectures/tree/main/Lectures/08-maven) |
-| **SonarQube** | Projects, code analysis, Quality Gates, authentication tokens, coverage, and analysis results | **YouTube:** [SonarQube for DevOps](https://www.youtube.com/watch?v=qyYsLVZDieU) <br> **GitHub:** [SonarQube Lecture Notes](https://github.com/CloudWithVarJosh/SonarQube-For-DevOps/blob/main/README.md) |
-| **Docker** | Basic understanding of container images, Dockerfiles, building images, and running containers | Covered as part of my CKA Series. |
-| **Kubernetes** | Basic Kubernetes concepts such as Pods, Deployments, Services, namespaces, configuration, and application deployment | **YouTube:** [CKA Course Preparation](https://lnkd.in/g-7UEQfk) <br> **YouTube:** [Kubernetes Projects Playlist](https://lnkd.in/gg4tFfTD) |
-| **AWS** | Basic understanding of AWS services, IAM, ECR, EKS, and AWS authentication | The AWS concepts required for each stage will be introduced during the project. |
-
-> **Note:** You do not need to master all of these technologies before starting. The goal is to have a **basic understanding of the technologies that GitHub Actions will integrate with** throughout this project. We will introduce the specific concepts required at each stage, and deeper knowledge will be called out whenever necessary.
-
----
+----
 
 ## Install Required Tools
 

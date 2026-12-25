@@ -1,0 +1,28 @@
+name: YBR CI | Build, Scan and publish
+
+on:
+  push:
+    branches:
+      - 'feature/**'
+      - 'hotfix/**'
+      - 'bugfix/**'
+    
+    paths:
+      - 'ybr-3tier-mega-project/frontend/**'
+      - 'ybr-3tier-mega-project/backend/**'
+      - '.github/workflows/**'
+      - 'kubernetes/**'
+
+  workflow_dispatch:
+
+concurrency:
+  group: ybr-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  workflow-foundation-job:
+    name: Workflow Foundations
+    runs-on: ubuntu-26.04
+    steps:
+       - name: Checkout source code
+         uses: actions/checkout@v7
