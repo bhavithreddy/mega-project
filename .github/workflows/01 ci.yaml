@@ -36,6 +36,7 @@ jobs:
           severity: 'CRITICAL,HIGH,MEDIUM'
           format: 'table'
           exit-code: '1'
+          trivyignores: .trivyignore
 
   backend-job:
       name: Backend Build and Test
