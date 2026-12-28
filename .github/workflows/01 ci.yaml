@@ -202,7 +202,7 @@ jobs:
 
       # Load the exact Docker image produced and scanned by the previous job.
       - name: Load backend container image
-        run: docker load -i -mega-backend.tar
+        run: docker load -i ybr-mega-backend.tar
 
       # Verify that the expected image and tag are available.
       - name: Verify backend container image
