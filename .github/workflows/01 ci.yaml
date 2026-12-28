@@ -81,7 +81,7 @@ jobs:
             SONAR_HOST_URL: ${{ vars.SONAR_HOST_URL }}
           run: |
             mvn --batch-mode org.sonarsource.scanner.maven:sonar-maven-plugin:sonar \
-              -Dsonar.projectKey=cwvj-mega-backend \
+              -Dsonar.projectKey=ybr-mega-backend \
               -Dsonar.qualitygate.wait=true
   
   frontend-job:
@@ -133,9 +133,9 @@ jobs:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
           SONAR_HOST_URL: ${{ vars.SONAR_HOST_URL }}
         with:
-          projectBaseDir: cwvj-3tier-mega-project/frontend
+          projectBaseDir: ybr-3tier-mega-project/frontend
           args: >
-            -Dsonar.projectKey=cwvj-mega-frontend
+            -Dsonar.projectKey=ybr-mega-frontend
             -Dsonar.sources=src
             -Dsonar.tests=src
             -Dsonar.test.inclusions=**/*.test.jsx
