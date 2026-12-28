@@ -67,9 +67,9 @@ jobs:
             exit 1
           fi
 
-          echo "BACKEND_IMAGE=${{ vars.AWS_ACCOUNT_ID }}.dkr.ecr.${{ vars.AWS_REGION }}.amazonaws.com/YBR-mega-backend@${BACKEND_DIGEST}" >> "$GITHUB_ENV"
+          echo "BACKEND_IMAGE=${{ vars.AWS_ACCOUNT_ID }}.dkr.ecr.${{ vars.AWS_REGION }}.amazonaws.com/ybr-mega-backend@${BACKEND_DIGEST}" >> "$GITHUB_ENV"
 
-          echo "FRONTEND_IMAGE=${{ vars.AWS_ACCOUNT_ID }}.dkr.ecr.${{ vars.AWS_REGION }}.amazonaws.com/YBR-mega-frontend@${FRONTEND_DIGEST}" >> "$GITHUB_ENV"
+          echo "FRONTEND_IMAGE=${{ vars.AWS_ACCOUNT_ID }}.dkr.ecr.${{ vars.AWS_REGION }}.amazonaws.com/ybr-mega-frontend@${FRONTEND_DIGEST}" >> "$GITHUB_ENV"
 
       - name: Configure kubectl
         run: |
