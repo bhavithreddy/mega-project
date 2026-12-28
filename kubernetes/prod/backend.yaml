@@ -2,13 +2,13 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: cwvj-backend
+  name: ybr-backend
   namespace: prod
   labels:
-    app.kubernetes.io/name: cwvj-mega-project
-    app.kubernetes.io/instance: cwvj-mega-project-prod
+    app.kubernetes.io/name: ybr-mega-project
+    app.kubernetes.io/instance: ybr-mega-project-prod
     app.kubernetes.io/component: backend
-    app.kubernetes.io/part-of: cwvj-mega-project
+    app.kubernetes.io/part-of: ybr-mega-project
     app.kubernetes.io/managed-by: github-actions
   annotations:
     description: "Spring Boot backend API"
@@ -16,16 +16,16 @@ spec:
   replicas: 2
   selector:
     matchLabels:
-      app.kubernetes.io/name: cwvj-mega-project
-      app.kubernetes.io/instance: cwvj-mega-project-prod
+      app.kubernetes.io/name: ybr-mega-project
+      app.kubernetes.io/instance: ybr-mega-project-prod
       app.kubernetes.io/component: backend
   template:
     metadata:
       labels:
-        app.kubernetes.io/name: cwvj-mega-project
-        app.kubernetes.io/instance: cwvj-mega-project-prod
+        app.kubernetes.io/name: ybr-mega-project
+        app.kubernetes.io/instance: ybr-mega-project-prod
         app.kubernetes.io/component: backend
-        app.kubernetes.io/part-of: cwvj-mega-project
+        app.kubernetes.io/part-of: ybr-mega-project
       annotations:
         description: "Spring Boot backend API"
     spec:
@@ -42,8 +42,8 @@ spec:
           whenUnsatisfiable: DoNotSchedule
           labelSelector:
             matchLabels:
-              app.kubernetes.io/name: cwvj-mega-project
-              app.kubernetes.io/instance: cwvj-mega-project-prod
+              app.kubernetes.io/name: ybr-mega-project
+              app.kubernetes.io/instance: ybr-mega-project-prod
               app.kubernetes.io/component: backend
           matchLabelKeys:
             - pod-template-hash
@@ -59,7 +59,7 @@ spec:
               timeout=300
               elapsed=0
 
-              until nc -z -w 2 cwvj-postgres 5432; do
+              until nc -z -w 2 ybr-postgres 5432; do
                 if [ "$elapsed" -ge "$timeout" ]; then
                   echo "PostgreSQL endpoint did not become reachable within 300 seconds"
                   exit 1
@@ -112,7 +112,7 @@ spec:
             - name: SERVER_PORT
               value: "8080"
             - name: DB_URL
-              value: "jdbc:postgresql://cwvj-postgres:5432/__DB_NAME__"
+              value: "jdbc:postgresql://ybr-postgres:5432/__DB_NAME__"
             - name: DB_USER
               valueFrom:
                 secretKeyRef:
@@ -160,19 +160,19 @@ spec:
 apiVersion: v1
 kind: Service
 metadata:
-  name: cwvj-backend
+  name: ybr-backend
   namespace: prod
   labels:
-    app.kubernetes.io/name: cwvj-mega-project
-    app.kubernetes.io/instance: cwvj-mega-project-prod
+    app.kubernetes.io/name: ybr-mega-project
+    app.kubernetes.io/instance: ybr-mega-project-prod
     app.kubernetes.io/component: backend
-    app.kubernetes.io/part-of: cwvj-mega-project
+    app.kubernetes.io/part-of: ybr-mega-project
     app.kubernetes.io/managed-by: github-actions
 spec:
   type: ClusterIP
   selector:
-    app.kubernetes.io/name: cwvj-mega-project
-    app.kubernetes.io/instance: cwvj-mega-project-prod
+    app.kubernetes.io/name: ybr-mega-project
+    app.kubernetes.io/instance: ybr-mega-project-prod
     app.kubernetes.io/component: backend
   ports:
     - name: http

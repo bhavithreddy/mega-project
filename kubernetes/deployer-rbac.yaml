@@ -2,10 +2,10 @@
 apiVersion: rbac.authorization.k8s.io/v1
 kind: ClusterRole
 metadata:
-  name: cwvj-github-actions-deployer-cluster-role
+  name: ybr-github-actions-deployer-cluster-role
   labels:
-    app.kubernetes.io/name: cwvj-mega-project
-    app.kubernetes.io/part-of: cwvj-mega-project
+    app.kubernetes.io/name: ybr-mega-project
+    app.kubernetes.io/part-of: ybr-mega-project
     app.kubernetes.io/component: deployment-authorization
 rules:
   - apiGroups: ["apps"]
@@ -39,15 +39,15 @@ rules:
 apiVersion: rbac.authorization.k8s.io/v1
 kind: RoleBinding
 metadata:
-  name: cwvj-github-actions-deployer-role-binding
+  name: ybr-github-actions-deployer-role-binding
   namespace: dev
 subjects:
   - kind: Group
-    name: cwvj-github-actions-deployer-dev
+    name: ybr-github-actions-deployer-dev
     apiGroup: rbac.authorization.k8s.io
 roleRef:
   kind: ClusterRole
-  name: cwvj-github-actions-deployer-cluster-role
+  name: ybr-github-actions-deployer-cluster-role
   apiGroup: rbac.authorization.k8s.io
 
 ---
@@ -56,13 +56,13 @@ roleRef:
 apiVersion: rbac.authorization.k8s.io/v1
 kind: RoleBinding
 metadata:
-  name: cwvj-github-actions-deployer-role-binding
+  name: ybr-github-actions-deployer-role-binding
   namespace: prod
 subjects:
   - kind: Group
-    name: cwvj-github-actions-deployer-prod
+    name: ybr-github-actions-deployer-prod
     apiGroup: rbac.authorization.k8s.io
 roleRef:
   kind: ClusterRole
-  name: cwvj-github-actions-deployer-cluster-role
+  name: ybr-github-actions-deployer-cluster-role
   apiGroup: rbac.authorization.k8s.io

@@ -2,30 +2,30 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: cwvj-frontend
+  name: ybr-frontend
   namespace: prod
   labels:
-    app.kubernetes.io/name: cwvj-mega-project
-    app.kubernetes.io/instance: cwvj-mega-project-prod
+    app.kubernetes.io/name: ybr-mega-project
+    app.kubernetes.io/instance: ybr-mega-project-prod
     app.kubernetes.io/component: frontend
-    app.kubernetes.io/part-of: cwvj-mega-project
+    app.kubernetes.io/part-of: ybr-mega-project
     app.kubernetes.io/managed-by: github-actions
   annotations:
-    description: "NGINX frontend for the CWVJ three-tier demo"
+    description: "NGINX frontend for the ybr three-tier demo"
 spec:
   replicas: 2
   selector:
     matchLabels:
-      app.kubernetes.io/name: cwvj-mega-project
-      app.kubernetes.io/instance: cwvj-mega-project-prod
+      app.kubernetes.io/name: ybr-mega-project
+      app.kubernetes.io/instance: ybr-mega-project-prod
       app.kubernetes.io/component: frontend
   template:
     metadata:
       labels:
-        app.kubernetes.io/name: cwvj-mega-project
-        app.kubernetes.io/instance: cwvj-mega-project-prod
+        app.kubernetes.io/name: ybr-mega-project
+        app.kubernetes.io/instance: ybr-mega-project-prod
         app.kubernetes.io/component: frontend
-        app.kubernetes.io/part-of: cwvj-mega-project
+        app.kubernetes.io/part-of: ybr-mega-project
       annotations:
         description: "NGINX serves the UI and proxies API requests"
     spec:
@@ -42,8 +42,8 @@ spec:
           whenUnsatisfiable: DoNotSchedule
           labelSelector:
             matchLabels:
-              app.kubernetes.io/name: cwvj-mega-project
-              app.kubernetes.io/instance: cwvj-mega-project-prod
+              app.kubernetes.io/name: ybr-mega-project
+              app.kubernetes.io/instance: ybr-mega-project-prod
               app.kubernetes.io/component: frontend
           matchLabelKeys:
             - pod-template-hash
@@ -95,19 +95,19 @@ spec:
 apiVersion: v1
 kind: Service
 metadata:
-  name: cwvj-frontend
+  name: ybr-frontend
   namespace: prod
   labels:
-    app.kubernetes.io/name: cwvj-mega-project
-    app.kubernetes.io/instance: cwvj-mega-project-prod
+    app.kubernetes.io/name: ybr-mega-project
+    app.kubernetes.io/instance: ybr-mega-project-prod
     app.kubernetes.io/component: frontend
-    app.kubernetes.io/part-of: cwvj-mega-project
+    app.kubernetes.io/part-of: ybr-mega-project
     app.kubernetes.io/managed-by: github-actions
 spec:
   type: NodePort
   selector:
-    app.kubernetes.io/name: cwvj-mega-project
-    app.kubernetes.io/instance: cwvj-mega-project-prod
+    app.kubernetes.io/name: ybr-mega-project
+    app.kubernetes.io/instance: ybr-mega-project-prod
     app.kubernetes.io/component: frontend
   ports:
     - name: http
