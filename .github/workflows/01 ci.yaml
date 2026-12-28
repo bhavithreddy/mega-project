@@ -378,6 +378,15 @@ jobs:
           severity: HIGH,CRITICAL
           exit-code: '1'
 
+    # Save the exact image that passed the security scan as a Docker archive.
+      - name: Save frontend container image
+        env:
+          IMAGE_TAG: ${{ steps.image-tag.outputs.image_tag }}
+        run: |
+          docker save \
+            -o ybr-mega-frontend.tar \
+            "ybr-mega-frontend:${IMAGE_TAG}"
+
       - name: Upload frontend container image
         uses: actions/upload-artifact@v7
         with:
