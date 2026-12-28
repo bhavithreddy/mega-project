@@ -4,7 +4,7 @@
         {
             "Effect": "Allow",
             "Principal": {
-                "Federated": "arn:aws:iam::497613475050:oidc-provider/token.actions.githubusercontent.com"
+                "Federated": "arn:aws:iam::382352120088:oidc-provider/token.actions.githubusercontent.com"
             },
             "Action": "sts:AssumeRoleWithWebIdentity",
             "Condition": {
@@ -13,9 +13,9 @@
                 },
                 "StringLike": {
                     "token.actions.githubusercontent.com:sub": [
-                        "repo:CloudWithVarJosh@146525273/mega-project-demo@1471127869:ref:refs/heads/feature/*",
-                        "repo:CloudWithVarJosh@146525273/mega-project-demo@1471127869:ref:refs/heads/bugfix/*",
-                        "repo:CloudWithVarJosh@146525273/mega-project-demo@1471127869:ref:refs/heads/hotfix/*"
+                        "repo:bhavithreddy@76043205/mega-project@1511266828:ref:refs/heads/feature/*",
+                        "repo:bhavithreddy@76043205/mega-project@1511266828:ref:refs/heads/bugfix/*",
+                        "repo:bhavithreddy@76043205/mega-project@1511266828:ref:refs/heads/hotfix/*"
                     ]
                 }
             }
