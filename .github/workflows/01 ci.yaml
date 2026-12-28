@@ -378,6 +378,13 @@ jobs:
           severity: HIGH,CRITICAL
           exit-code: '1'
 
+      - name: Upload frontend container image
+        uses: actions/upload-artifact@v7
+        with:
+          name: frontend-container-image
+          path: ybr-mega-frontend.tar
+          if-no-files-found: error
+
   frontend-ecr-push-job:
     name: Push Frontend Image to Amazon ECR
     runs-on: ubuntu-26.04
