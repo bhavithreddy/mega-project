@@ -70,16 +70,18 @@ By the end of this project, our application changes will follow this release pro
 The project is designed to demonstrate how these individual components work together to establish a **secure, traceable, and controlled software delivery process**, with GitHub Actions at its core.
 
 ----
-<img width="1562" height="312" alt="Screenshot 2026-12-28 202948" src="https://github.com/user-attachments/assets/9972f735-5da8-4239-bc3f-7e3b6efc9a53" />
-<img width="1761" height="835" alt="Screenshot 2026-12-28 202821" src="https://github.com/user-attachments/assets/e5189bef-8940-4c8d-9d82-d91272d2668b" />
-<img width="1596" height="597" alt="Screenshot 2026-12-28 202513" src="https://github.com/user-attachments/assets/9858d752-1c49-43aa-ae35-247f96f5271e" />
-<img width="1627" height="771" alt="Screenshot 2026-12-28 202425" src="https://github.com/user-attachments/assets/9180adc7-8ea4-493a-b19c-d0ad6faa0de1" />
-<img width="1671" height="462" alt="Screenshot 2026-12-28 202350" src="https://github.com/user-attachments/assets/e6298dcb-d126-4a65-b829-be92f586dff7" />
-<img width="1175" height="267" alt="Screenshot 2026-12-28 202313" src="https://github.com/user-attachments/assets/ae90d25e-62d1-4169-85e9-5d8a05c5c7eb" />
-<img width="807" height="277" alt="Screenshot 2026-12-28 202235" src="https://github.com/user-attachments/assets/d97ff30f-0c46-4be9-8ff4-4e99aca5170a" />
-<img width="841" height="422" alt="Screenshot 2026-12-28 202206" src="https://github.com/user-attachments/assets/e54e24f0-e869-43bd-9ba9-9bc9fe92b156" />
-<img width="1166" height="212" alt="Screenshot 2026-12-28 202136" src="https://github.com/user-attachments/assets/f80f8463-3655-4399-a3c5-f780be1d6709" />
-<img width="1307" height="627" alt="Screenshot 2026-12-28 202047" src="https://github.com/user-attachments/assets/e519353f-9ebc-45d3-9495-25b25905ac56" />
+
+<img width="841" height="422" alt="Screenshot 2026-12-28 202206" src="https://github.com/user-attachments/assets/e5600528-f879-4b66-8407-561b63cede20" />
+<img width="1166" height="212" alt="Screenshot 2026-12-28 202136" src="https://github.com/user-attachments/assets/1b5f5ab7-ff5e-4fab-8d4e-52914d19b2fc" />
+<img width="1307" height="627" alt="Screenshot 2026-12-28 202047" src="https://github.com/user-attachments/assets/329d916d-6809-4419-8fab-52b2a4390335" />
+<img width="1562" height="312" alt="Screenshot 2026-12-28 202948" src="https://github.com/user-attachments/assets/570f1942-f721-4698-b975-f0745c41d404" />
+<img width="1761" height="835" alt="Screenshot 2026-12-28 202821" src="https://github.com/user-attachments/assets/5077d3ad-c0a9-4a48-9f43-7f3a5f61a290" />
+<img width="1596" height="597" alt="Screenshot 2026-12-28 202513" src="https://github.com/user-attachments/assets/c86a6a29-cf3d-4b47-9057-74bc191949aa" />
+<img width="1627" height="771" alt="Screenshot 2026-12-28 202425" src="https://github.com/user-attachments/assets/796fef09-a4c7-4a0b-9d45-c5169a487144" />
+<img width="1671" height="462" alt="Screenshot 2026-12-28 202350" src="https://github.com/user-attachments/assets/57457e03-a360-44eb-86e0-889ae8faabc5" />
+<img width="1175" height="267" alt="Screenshot 2026-12-28 202313" src="https://github.com/user-attachments/assets/0578ec30-e77a-4131-9848-97d44a511aab" />
+<img width="807" height="277" alt="Screenshot 2026-12-28 202235" src="https://github.com/user-attachments/assets/3c80546f-0238-4af3-bfb8-e80e0d41e3d5" />
+
 
 ## Install Required Tools
 
@@ -235,7 +237,7 @@ project-files/
 │   └── workflows/
 │       └── ci.yaml
 │
-├── cwvj-3tier-mega-project/
+├── ybr-3tier-mega-project/
 │   ├── backend/
 │   ├── frontend/
 │   └── README.md
@@ -246,7 +248,7 @@ project-files/
 
 The main directories have the following purposes:
 
-- **`cwvj-3tier-mega-project/`** contains our Java backend, React frontend, and application documentation.
+- **`ybr-3tier-mega-project/`** contains our Java backend, React frontend, and application documentation.
 - **`.github/workflows/`** contains our GitHub Actions workflows. We will start with `ci.yaml` and add more workflow YAML files as we progress.
 - **`infrastructure/`** will contain infrastructure-related configuration, such as the EKS configuration file and networking scripts.
 - **`kubernetes/`** will contain Kubernetes manifests and deployment permissions for the DEV and PROD environments.
@@ -266,7 +268,7 @@ Only the **contents of `project-files`** will be pushed to the root of the GitHu
 Create a workflow file named **`ci.yaml`** under **`.github/workflows/`** and add the following initial configuration.
 
 ```yaml
-name: CWVJ CI | Build, Scan and Publish
+name: ybr CI | Build, Scan and Publish
 
 on:
   push:
@@ -275,15 +277,15 @@ on:
       - 'bugfix/**'
       - 'hotfix/**'
     paths:
-      - 'cwvj-3tier-mega-project/frontend/**'
-      - 'cwvj-3tier-mega-project/backend/**'
+      - 'ybr-3tier-mega-project/frontend/**'
+      - 'ybr-3tier-mega-project/backend/**'
       - '.github/workflows/**'
       - 'kubernetes/**'
 
   workflow_dispatch:
 
 concurrency:
-  group: cwvj-ci-${{ github.ref }}
+  group: ybr-ci-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -350,14 +352,14 @@ We will use SSH authentication for Git operations. Generate a dedicated SSH key 
 ```bash
 ssh-keygen -t ed25519 \
   -C "cloudwithvarjosh@gmail.com" \
-  -f ~/.ssh/cwvj_mega_project_ed25519
+  -f ~/.ssh/ybr_mega_project_ed25519
 ```
 
 This creates two files:
 
 ```text
-~/.ssh/cwvj_mega_project_ed25519
-~/.ssh/cwvj_mega_project_ed25519.pub
+~/.ssh/ybr_mega_project_ed25519
+~/.ssh/ybr_mega_project_ed25519.pub
 ```
 
 The **private key must remain on your machine** and must never be shared. The public key will be added to GitHub.
@@ -397,7 +399,7 @@ Run the following commands in sequence:
 eval "$(ssh-agent -s)"
 
 # Load the project's private key into the agent
-ssh-add ~/.ssh/cwvj_mega_project_ed25519
+ssh-add ~/.ssh/ybr_mega_project_ed25519
 
 # Verify that the key has been loaded
 ssh-add -l
@@ -442,7 +444,7 @@ git push → Git invokes SSH client → Secure SSH connection established
 Display the public key:
 
 ```bash
-cat ~/.ssh/cwvj_mega_project_ed25519.pub
+cat ~/.ssh/ybr_mega_project_ed25519.pub
 ```
 
 Copy the complete output and navigate to:
@@ -451,7 +453,7 @@ Copy the complete output and navigate to:
 
 Provide the following details:
 
-- **Title:** `cwvj-mega-project`
+- **Title:** `ybr-mega-project`
 - **Key:** Paste the public key.
 
 GitHub can now authenticate Git operations originating from this machine using the corresponding private key.
@@ -664,8 +666,8 @@ However, our workflow also has a **`paths` filter**:
 
 ```yaml
 paths:
-  - 'cwvj-3tier-mega-project/frontend/**'
-  - 'cwvj-3tier-mega-project/backend/**'
+  - 'ybr-3tier-mega-project/frontend/**'
+  - 'ybr-3tier-mega-project/backend/**'
   - '.github/workflows/**'
 ```
 
@@ -696,7 +698,7 @@ Push feature/initial-ci → Branch filter matches → Paths filter finds no matc
 
 #### Step 1: Open and Run the Workflow
 
-1. Navigate to **GitHub Repository → Actions → All workflows** and select **`CWVJ CI | Build, Scan and Publish`**.
+1. Navigate to **GitHub Repository → Actions → All workflows** and select **`ybr CI | Build, Scan and Publish`**.
 
 2. Click **Run workflow**. Under **Use workflow from**, select `feature/initial-ci`, then click **Run workflow** to manually start the execution.
 
@@ -846,7 +848,7 @@ git commit -m "ci: add Trivy filesystem security scan"
 git push
 ```
 
-Navigate to **GitHub → Repository → Actions → CWVJ CI | Build, Scan and Publish**. Verify that the **Repository Filesystem Security Scan** job runs and review the Trivy logs for the scan summary and findings.
+Navigate to **GitHub → Repository → Actions → ybr CI | Build, Scan and Publish**. Verify that the **Repository Filesystem Security Scan** job runs and review the Trivy logs for the scan summary and findings.
 
 **Expected execution:** `Push → (Trivy Repository Scan ∥ Backend Build and Test ∥ Frontend Build)`
 
@@ -862,7 +864,7 @@ Since the repository currently passes the scan, let's **deliberately introduce t
 
 **A. Add a vulnerable dependency**
 
-Add the following dependency to the existing `<dependencies>` section in `cwvj-3tier-mega-project/backend/pom.xml`:
+Add the following dependency to the existing `<dependencies>` section in `ybr-3tier-mega-project/backend/pom.xml`:
 
 ```xml
 <dependency>
@@ -904,7 +906,7 @@ git push origin feature/initial-ci
 
 **D. Verify the scan results**
 
-Navigate to **GitHub → Repository → Actions → CWVJ CI | Build, Scan and Publish** and inspect the **Repository Filesystem Security Scan** job.
+Navigate to **GitHub → Repository → Actions → ybr CI | Build, Scan and Publish** and inspect the **Repository Filesystem Security Scan** job.
 
 In our test, Trivy detected **3 dependency vulnerabilities** in `backend/pom.xml` and **1 secret** in `secrets.txt`. The frontend dependency lockfile had no vulnerabilities.
 
@@ -916,7 +918,7 @@ Because the detected findings meet our configured **HIGH or CRITICAL severity th
 
 ### Task 4: Remove the Test Findings & Push Again
 
-After verifying Trivy's detection capabilities, **remove the Log4j dependency** from `cwvj-3tier-mega-project/backend/pom.xml` and delete `secrets.txt`. Continue working on **`feature/initial-ci`** so the cleanup triggers another workflow run.
+After verifying Trivy's detection capabilities, **remove the Log4j dependency** from `ybr-3tier-mega-project/backend/pom.xml` and delete `secrets.txt`. Continue working on **`feature/initial-ci`** so the cleanup triggers another workflow run.
 
 ```bash
 # Confirm the current branch
@@ -935,7 +937,7 @@ git commit -m "chore: remove intentional Trivy test findings"
 git push origin feature/initial-ci
 ```
 
-Navigate to **GitHub → Repository → Actions → CWVJ CI | Build, Scan and Publish** and verify that the next workflow run passes the Trivy scan.
+Navigate to **GitHub → Repository → Actions → ybr CI | Build, Scan and Publish** and verify that the next workflow run passes the Trivy scan.
 
 ---
 
@@ -973,7 +975,7 @@ jobs:
 
     defaults:
       run:
-        working-directory: cwvj-3tier-mega-project/backend
+        working-directory: ybr-3tier-mega-project/backend
 
     steps:
       - name: Checkout source code
@@ -985,7 +987,7 @@ jobs:
           distribution: temurin
           java-version: '21'
           cache: maven
-          cache-dependency-path: cwvj-3tier-mega-project/backend/pom.xml
+          cache-dependency-path: ybr-3tier-mega-project/backend/pom.xml
 
       - name: Verify Java version
         run: java --version
@@ -1043,7 +1045,7 @@ jobs:
 ```yaml
 defaults:
   run:
-    working-directory: cwvj-3tier-mega-project/backend
+    working-directory: ybr-3tier-mega-project/backend
 ```
 
 - **`defaults.run`** defines default settings, such as **`shell`** and **`working-directory`**, for commands and scripts executed through the `run` keyword within the job.
@@ -1053,7 +1055,7 @@ defaults:
   > **Note:** This is similar to the `WORKDIR` instruction in a Dockerfile, which sets the working directory for subsequent instructions.
 
 - As a result, commands such as `mvn clean verify` can be executed directly without repeatedly specifying the backend's complete path.
-- This is necessary because our backend resides inside **`cwvj-3tier-mega-project/backend`**, rather than at the repository root.
+- This is necessary because our backend resides inside **`ybr-3tier-mega-project/backend`**, rather than at the repository root.
 
   > **Production Insight:** Job-level working directories are particularly useful in **monorepos**, where multiple applications share a **single repository** but have different directory structures and build tools. For example, the **backend job** can execute Maven commands from the backend directory, while the **frontend job** executes npm commands from the frontend directory. This keeps each job's commands organized and avoids repeatedly specifying directory paths.
 
@@ -1085,7 +1087,7 @@ Service A Repository → Service A Workflow
     distribution: temurin
     java-version: '21'
     cache: maven
-    cache-dependency-path: cwvj-3tier-mega-project/backend/pom.xml
+    cache-dependency-path: ybr-3tier-mega-project/backend/pom.xml
 ```
 
 - This step configures the **Java environment** required by our Spring Boot backend.
@@ -1105,7 +1107,7 @@ Service A Repository → Service A Workflow
 
 - **`cache: maven`** enables **Maven dependency caching** through `setup-java`. It caches Maven's local repository, normally located at `~/.m2/repository`, which stores **downloaded project dependencies and build-plugin artifacts** that can be reused across workflow runs.
 
-- **`cache-dependency-path: cwvj-3tier-mega-project/backend/pom.xml`** explicitly specifies the **dependency file used to calculate the Maven cache key**. By default, `setup-java` automatically discovers Maven dependency files across the repository, including matching `pom.xml` files. Specifying this path makes the cache key reflect **our backend's Maven project configuration**, rather than automatically including dependency files from other Maven projects.
+- **`cache-dependency-path: ybr-3tier-mega-project/backend/pom.xml`** explicitly specifies the **dependency file used to calculate the Maven cache key**. By default, `setup-java` automatically discovers Maven dependency files across the repository, including matching `pom.xml` files. Specifying this path makes the cache key reflect **our backend's Maven project configuration**, rather than automatically including dependency files from other Maven projects.
   - **Why is this useful?** This is particularly useful in **monorepos containing multiple Maven projects**, where each project can have its own dependency file and corresponding cache key.
 
   > **How caching works:** `setup-java` generates the **primary dependency cache key** using the **runner OS, Node.js process architecture, package manager, and a hash of the dependency files**. In our configuration, `cache-dependency-path` specifies the backend's `pom.xml` for calculating the file hash. On subsequent runs, GitHub Actions looks for a matching cache and restores it if available. Maven can then **reuse the restored dependencies** and download any missing artifacts. The cache is saved after the job so that subsequent workflow runs can reuse it.
@@ -1146,7 +1148,7 @@ Service A Repository → Service A Workflow
 
 
 
-> **Important:** Running `mvn --batch-mode clean verify` executes the Maven lifecycle phases sequentially, including the **`test` phase**. Our unit tests are defined using **JUnit 5 and Mockito** in `project-files/cwvj-3tier-mega-project/backend/src/test/java/com/cloudwithvarjosh/usermanagement/user/UserServiceTest.java`. Without these test cases, Maven would still execute the `verify` phase, but no project unit tests would run.
+> **Important:** Running `mvn --batch-mode clean verify` executes the Maven lifecycle phases sequentially, including the **`test` phase**. Our unit tests are defined using **JUnit 5 and Mockito** in `project-files/ybr-3tier-mega-project/backend/src/test/java/com/cloudwithvarjosh/usermanagement/user/UserServiceTest.java`. Without these test cases, Maven would still execute the `verify` phase, but no project unit tests would run.
 
 
 **Conceptual flow:**
@@ -1236,7 +1238,7 @@ frontend-job:
 
   defaults:
     run:
-      working-directory: cwvj-3tier-mega-project/frontend
+      working-directory: ybr-3tier-mega-project/frontend
 
   steps:
     - name: Checkout source code
@@ -1247,7 +1249,7 @@ frontend-job:
       with:
         node-version: '22'
         cache: npm
-        cache-dependency-path: cwvj-3tier-mega-project/frontend/package-lock.json
+        cache-dependency-path: ybr-3tier-mega-project/frontend/package-lock.json
 
     - name: Verify Node.js and npm versions
       run: |
@@ -1293,7 +1295,7 @@ frontend-job:
 ```yaml
 defaults:
   run:
-    working-directory: cwvj-3tier-mega-project/frontend
+    working-directory: ybr-3tier-mega-project/frontend
 ```
 
 - Sets the default working directory for **`run` steps**, so commands such as **`npm ci`** and **`npm run build`** execute from the frontend directory.
@@ -1319,7 +1321,7 @@ defaults:
   with:
     node-version: '22'
     cache: npm
-    cache-dependency-path: cwvj-3tier-mega-project/frontend/package-lock.json
+    cache-dependency-path: ybr-3tier-mega-project/frontend/package-lock.json
 ```
 
 - This step configures **Node.js** for the React frontend using GitHub's official **`actions/setup-node@v6`** action.
@@ -1345,7 +1347,7 @@ It records the **exact dependency tree**, including the resolved package version
 
 **Why specify `cache-dependency-path`?**
 
-Our `package-lock.json` is located inside `cwvj-3tier-mega-project/frontend`, not at the repository root. By default, `setup-node` searches for supported dependency files in the **repository root**. It does not automatically search arbitrary subdirectories.
+Our `package-lock.json` is located inside `ybr-3tier-mega-project/frontend`, not at the repository root. By default, `setup-node` searches for supported dependency files in the **repository root**. It does not automatically search arbitrary subdirectories.
 
 Specifying the path explicitly ensures that the cache key is calculated using the **frontend's dependency lockfile**.
 
@@ -1458,7 +1460,7 @@ git commit -m "ci: add backend and frontend build jobs"
 git push
 ```
 
-Navigate to **GitHub → Repository → Actions → CWVJ CI | Build, Scan and Publish**. Open the latest run and verify that the **Repository Filesystem Security Scan**, **Backend Build and Test**, and **Frontend Build and Test** jobs execute successfully.
+Navigate to **GitHub → Repository → Actions → ybr CI | Build, Scan and Publish**. Open the latest run and verify that the **Repository Filesystem Security Scan**, **Backend Build and Test**, and **Frontend Build and Test** jobs execute successfully.
 
 - In the first run, the `Set up Java` and `Set up Node.js` logs will likely show **`maven cache is not found`** and **`npm cache is not found`**, respectively. This is expected because matching dependency caches may not exist yet.
 - Maven downloads the required dependencies during the backend build, while `npm ci` installs the frontend dependencies. The setup actions save their respective caches when appropriate.
@@ -1527,12 +1529,12 @@ apiVersion: eksctl.io/v1alpha5
 kind: ClusterConfig
 
 metadata:
-  name: cwvj-mega-demo-eks
+  name: ybr-mega-demo-eks
   region: ap-south-1
   version: "1.36"
   tags:
     owner: cloudwithvarjosh
-    project: cwvj-mega-demo
+    project: ybr-mega-demo
     purpose: github-actions-mega-project
     managed-by: eksctl
 
@@ -1544,7 +1546,7 @@ iam:
   withOIDC: true
 
 managedNodeGroups:
-  - name: cwvj-mega-demo-ng
+  - name: ybr-mega-demo-ng
     instanceType: c7i-flex.large
     minSize: 2
     maxSize: 2
@@ -1561,12 +1563,12 @@ managedNodeGroups:
     # Add only workload-specific IAM permissions when required.
 
     labels:
-      project: cwvj-mega-demo
+      project: ybr-mega-demo
       workload: general
 
     tags:
       owner: cloudwithvarjosh
-      project: cwvj-mega-demo
+      project: ybr-mega-demo
       purpose: github-actions-mega-project
       managed-by: eksctl
       node-type: public-worker
@@ -1593,7 +1595,7 @@ Let's understand some of the important configuration options:
   > In production environments, worker nodes are commonly placed in **private subnets**, with application access controlled through appropriate networking and security configurations.
   >
   > **Further Exploration:** In this project, we are using **NodePort** to access the application. However, I encourage you to explore **Kubernetes Ingress** as an alternative approach. The **Cloud With VarJosh YouTube channel** already has a detailed [Ingress demonstration](https://www.youtube.com/watch?v=ngyegIE_5FM&ab_channel=CloudWithVarJosh). Try implementing Ingress in this project to gain additional hands-on experience.
-- **`labels`** define Kubernetes labels for the worker nodes. In our example, `project=cwvj-mega-demo` and `workload=general` help us identify and select nodes based on their purpose. Kubernetes labels can later be used with node selectors, affinity rules, and other scheduling mechanisms to control where workloads run.
+- **`labels`** define Kubernetes labels for the worker nodes. In our example, `project=ybr-mega-demo` and `workload=general` help us identify and select nodes based on their purpose. Kubernetes labels can later be used with node selectors, affinity rules, and other scheduling mechanisms to control where workloads run.
 - **`tags`** are AWS resource metadata used for identification, cost allocation, reporting, automation, and governance. We have included tags such as `owner`, `project`, `purpose`, and `managed-by` to make it easier to identify resources belonging to this project. The `node-type` tag further identifies the intended role of the worker nodes.
 
 > **Production Insight:** Use consistent **AWS tags** across your resources and meaningful **Kubernetes labels** on your nodes. Tags help with resource identification, cost allocation, reporting, and governance, while labels help organize workloads and control Kubernetes scheduling. They serve different purposes, so do not confuse the two.
@@ -1607,12 +1609,12 @@ eksctl create cluster -f eks-config.yaml
 
 Cluster creation can take several minutes. `eksctl` provisions the **EKS control plane** and the supporting AWS infrastructure required by our configuration.
 
-Once the command completes, open the **AWS Management Console** and navigate to **Amazon EKS**. Select `cwvj-mega-demo-eks` and verify that the cluster status is **Active**.
+Once the command completes, open the **AWS Management Console** and navigate to **Amazon EKS**. Select `ybr-mega-demo-eks` and verify that the cluster status is **Active**.
 
 Next, verify the following:
 
-- **Cluster:** Confirm that `cwvj-mega-demo-eks` has been created successfully.
-- **Node group:** Confirm that `cwvj-mega-demo-ng` is present and configured with two worker nodes.
+- **Cluster:** Confirm that `ybr-mega-demo-eks` has been created successfully.
+- **Node group:** Confirm that `ybr-mega-demo-ng` is present and configured with two worker nodes.
 - **AWS infrastructure:** Open the **VPC** and **EC2** consoles to inspect the **VPC, subnets, route tables, security groups, worker instances, and associated EBS volumes** created during provisioning.
 - **Tags:** Inspect the EC2 instance tags to verify the metadata configured for the worker nodes. Remember that AWS tags and Kubernetes labels are different, so verify them separately.
 
@@ -1640,10 +1642,10 @@ The following subnets will be created across two Availability Zones in the Mumba
 
 | Availability Zone | Auto-assign public IP | CIDR range | Subnet name | Purpose |
 |---|---|---|---|---|
-| `ap-south-1a` | Yes | `192.168.128.0/27` | `cwvj-mega-demo-devops-public-a` | Hosts DevOps tooling that requires public-subnet connectivity |
-| `ap-south-1a` | No | `192.168.128.64/27` | `cwvj-mega-demo-db-private-a` | Private subnet for database resources |
-| `ap-south-1b` | Yes | `192.168.128.32/27` | `cwvj-mega-demo-devops-public-b` | Second subnet for DevOps tooling in another Availability Zone |
-| `ap-south-1b` | No | `192.168.128.96/27` | `cwvj-mega-demo-db-private-b` | Second private subnet for database resources |
+| `ap-south-1a` | Yes | `192.168.128.0/27` | `ybr-mega-demo-devops-public-a` | Hosts DevOps tooling that requires public-subnet connectivity |
+| `ap-south-1a` | No | `192.168.128.64/27` | `ybr-mega-demo-db-private-a` | Private subnet for database resources |
+| `ap-south-1b` | Yes | `192.168.128.32/27` | `ybr-mega-demo-devops-public-b` | Second subnet for DevOps tooling in another Availability Zone |
+| `ap-south-1b` | No | `192.168.128.96/27` | `ybr-mega-demo-db-private-b` | Second private subnet for database resources |
 
 ---
 
@@ -1651,8 +1653,8 @@ The following subnets will be created across two Availability Zones in the Mumba
 
 We will use **two route tables** to provide the intended network connectivity for our subnets.
 
-- **Public route table:** We will reuse the existing `eksctl-cwvj-mega-demo-eks-cluster/PublicRouteTable`, created during EKS cluster provisioning, and associate both DevOps public subnets with it. It already has an active default route to an **Internet Gateway (IGW)**.
-- **Private route table:** We will create a new route table named `cwvj-mega-demo-db-private-rt` and associate both database private subnets with it. It will retain the **local VPC route**, without a direct Internet Gateway or NAT Gateway route.
+- **Public route table:** We will reuse the existing `eksctl-ybr-mega-demo-eks-cluster/PublicRouteTable`, created during EKS cluster provisioning, and associate both DevOps public subnets with it. It already has an active default route to an **Internet Gateway (IGW)**.
+- **Private route table:** We will create a new route table named `ybr-mega-demo-db-private-rt` and associate both database private subnets with it. It will retain the **local VPC route**, without a direct Internet Gateway or NAT Gateway route.
 
 This approach **reuses the existing public routing configuration** while keeping database subnets separate from direct internet routing.
 
@@ -1732,7 +1734,7 @@ We will follow the **principle of least privilege**, allowing only the network t
 
 #### Create a Security Group for SonarQube
 
-Create a security group named **`cwvj-sonarqube-sg`** for our SonarQube instance in the **same VPC as our EKS cluster**.
+Create a security group named **`ybr-sonarqube-sg`** for our SonarQube instance in the **same VPC as our EKS cluster**.
 
 Configure the following rules:
 
@@ -1788,7 +1790,7 @@ GitHub publishes its IP address ranges through its [Meta API](https://api.github
 
 #### Create a security group for Amazon RDS
 
-Create a security group named **`cwvj-rds-sg`** in the VPC where our EKS cluster resides.
+Create a security group named **`ybr-rds-sg`** in the VPC where our EKS cluster resides.
 
 Our RDS instance will host two databases, one for SonarQube and another for our application. We will restrict database connectivity to authorized resources.
 
@@ -1823,8 +1825,8 @@ Navigate to **Amazon RDS → Subnet groups → Create DB subnet group** and conf
 
 | Setting | Value |
 |---|---|
-| Name | `cwvj-subnet-group` |
-| Description | `cwvj-subnet-group` |
+| Name | `ybr-subnet-group` |
+| Description | `ybr-subnet-group` |
 | VPC | Select the VPC created for our EKS cluster in Lab 1 |
 | Availability Zones | Select `ap-south-1a` and `ap-south-1b` |
 | Subnets | Select the two private database subnets created in Lab 2 |
@@ -1855,7 +1857,7 @@ For this demonstration, a **Single-AZ deployment** is sufficient.
 
 | Setting | Value |
 |---|---|
-| DB instance identifier | `cwvj-mega-postgres` |
+| DB instance identifier | `ybr-mega-postgres` |
 | Master username | `postgres` |
 | Credentials management | Self managed |
 | Master password | Set a password for the lab |
@@ -1873,8 +1875,8 @@ Configure the following settings:
 | Setting | Value |
 |---|---|
 | Virtual private cloud (VPC) | Select the VPC created for EKS in Lab 1 |
-| DB subnet group | `cwvj-subnet-group` |
-| VPC security group | Select `cwvj-rds-sg` created in Lab 3 |
+| DB subnet group | `ybr-subnet-group` |
+| VPC security group | Select `ybr-rds-sg` created in Lab 3 |
 | Availability Zone | Select `ap-south-1a` or `ap-south-1b` for this Single-AZ lab setup |
 
 Ensure that the database uses the **private database subnets** and the security group created in the previous lab.
@@ -1901,7 +1903,7 @@ Navigate to **Amazon EC2 → Instances → Launch instances** and configure the 
 
 | Setting | Value |
 |---|---|
-| Name | `cwvj-mega-sonarqube` |
+| Name | `ybr-mega-sonarqube` |
 | AMI | Ubuntu 26.04 LTS |
 | Instance type | `c7i-flex.large` |
 | Root volume | 20 GiB or more |
@@ -2007,7 +2009,7 @@ psql --version
 
 Please replace the hardcoded endpoint with a placeholder and explicitly ask students to supply their own RDS endpoint:
 
-Connect to your RDS PostgreSQL instance using its endpoint. You can find the endpoint in **Amazon RDS → Databases → cwvj-mega-postgre → Connectivity & security**.
+Connect to your RDS PostgreSQL instance using its endpoint. You can find the endpoint in **Amazon RDS → Databases → ybr-mega-postgre → Connectivity & security**.
 
 Replace `<YOUR_RDS_ENDPOINT>` with the endpoint of **your own RDS instance**:
 
@@ -2141,7 +2143,7 @@ sonar.jdbc.username=sonar
 sonar.jdbc.password=replace-with-a-strong-password
 
 # JDBC connection URL for the Amazon RDS PostgreSQL database.
-sonar.jdbc.url=jdbc:postgresql://cwvj-mega-postgre.c7m8gq4y4w13.ap-south-1.rds.amazonaws.com:5432/sonarqube
+sonar.jdbc.url=jdbc:postgresql://ybr-mega-postgre.c7m8gq4y4w13.ap-south-1.rds.amazonaws.com:5432/sonarqube
 ```
 
 Save the file and exit the editor.
@@ -2266,8 +2268,8 @@ Go to **Projects → Create Project** and create the backend project with the fo
 
 | Setting | Value |
 |---|---|
-| **Project key** | `cwvj-mega-backend` |
-| **Display name** | `cwvj-mega-backend` |
+| **Project key** | `ybr-mega-backend` |
+| **Display name** | `ybr-mega-backend` |
 | **Visibility** | Public or Private, as preferred for this demo |
 
 Click **Create**.
@@ -2284,8 +2286,8 @@ Create another SonarQube project with the following details:
 
 | Setting | Value |
 |---|---|
-| **Project key** | `cwvj-mega-frontend` |
-| **Display name** | `cwvj-mega-frontend` |
+| **Project key** | `ybr-mega-frontend` |
+| **Display name** | `ybr-mega-frontend` |
 | **Visibility** | Public or Private, as preferred for this demo |
 
 Click **Create**.
@@ -2306,13 +2308,13 @@ Go to **Quality Gates → Create** and create the following Quality Gate:
 
 | Setting | Value |
 |---|---|
-| **Name** | `cwvj-backend-qg` |
+| **Name** | `ybr-backend-qg` |
 | **Condition** | Coverage |
 | **On** | Overall Code |
 | **Operator** | is greater than |
 | **Value** | 80% |
 
-Save the Quality Gate and assign it to the **`cwvj-mega-backend`** project.
+Save the Quality Gate and assign it to the **`ybr-mega-backend`** project.
 
 The **is greater than 80%** condition means coverage must exceed 80%. Coverage of exactly 80% will not satisfy this condition.
 
@@ -2324,13 +2326,13 @@ Create another Quality Gate:
 
 | Setting | Value |
 |---|---|
-| **Name** | `cwvj-frontend-qg` |
+| **Name** | `ybr-frontend-qg` |
 | **Condition** | Coverage |
 | **On** | Overall Code |
 | **Operator** | is greater than |
 | **Value** | 80% |
 
-Save the Quality Gate and assign it to the **`cwvj-mega-frontend`** project.
+Save the Quality Gate and assign it to the **`ybr-mega-frontend`** project.
 
 This ensures that the frontend project is evaluated against its own Quality Gate rather than relying on a different project-level configuration.
 
@@ -2522,7 +2524,7 @@ Add a **new step** to the backend job, immediately after the existing step named
     SONAR_HOST_URL: ${{ vars.SONAR_HOST_URL }}
   run: |
     mvn --batch-mode org.sonarsource.scanner.maven:sonar-maven-plugin:sonar \
-      -Dsonar.projectKey=cwvj-mega-backend \
+      -Dsonar.projectKey=ybr-mega-backend \
       -Dsonar.qualitygate.wait=true
 ```
 
@@ -2565,7 +2567,7 @@ This allows the scanner to connect to SonarQube **without hardcoding credentials
 ```yaml
 run: |
   mvn --batch-mode org.sonarsource.scanner.maven:sonar-maven-plugin:sonar \
-    -Dsonar.projectKey=cwvj-mega-backend \
+    -Dsonar.projectKey=ybr-mega-backend \
     -Dsonar.qualitygate.wait=true
 ```
 
@@ -2575,7 +2577,7 @@ This command invokes the **SonarQube Maven plugin** to analyze our backend code.
 Reference: https://docs.github.com/en/actions/concepts/runners/github-hosted-runners & https://github.com/actions/runner-images
 - **`--batch-mode`** runs Maven in non-interactive mode, making it suitable for CI/CD environments.
 - **`org.sonarsource.scanner.maven:sonar-maven-plugin:sonar`** identifies the SonarQube Maven plugin and its `sonar` goal. When invoked, Maven downloads the plugin and its dependencies if they are not already available in its local cache, then runs the analysis on the runner.
-- **`-Dsonar.projectKey=cwvj-mega-backend`** identifies the SonarQube project that receives the analysis results. It must match the **backend project** we created earlier in SonarQube.
+- **`-Dsonar.projectKey=ybr-mega-backend`** identifies the SonarQube project that receives the analysis results. It must match the **backend project** we created earlier in SonarQube.
 
 The scanner runs on the **GitHub Actions runner**, while the **SonarQube server on our EC2 instance** receives and processes the analysis results.
 
@@ -2633,9 +2635,9 @@ Add a **new step** to the existing frontend job, immediately after the step name
     SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
     SONAR_HOST_URL: ${{ vars.SONAR_HOST_URL }}
   with:
-    projectBaseDir: cwvj-3tier-mega-project/frontend
+    projectBaseDir: ybr-3tier-mega-project/frontend
     args: >
-      -Dsonar.projectKey=cwvj-mega-frontend
+      -Dsonar.projectKey=ybr-mega-frontend
       -Dsonar.sources=src
       -Dsonar.tests=src
       -Dsonar.test.inclusions=**/*.test.jsx
@@ -2646,7 +2648,7 @@ Add a **new step** to the existing frontend job, immediately after the step name
 
 - This step runs **SonarQube analysis** for our frontend application.
 - The scanner consumes the existing coverage report generated in Stage 6.
-- We configure the frontend project separately in SonarQube using the project key `cwvj-mega-frontend`.
+- We configure the frontend project separately in SonarQube using the project key `ybr-mega-frontend`.
 
 ---
 
@@ -2682,9 +2684,9 @@ This allows the scanner to connect to SonarQube **without hardcoding credentials
 
 ```yaml
 with:
-  projectBaseDir: cwvj-3tier-mega-project/frontend
+  projectBaseDir: ybr-3tier-mega-project/frontend
   args: >
-    -Dsonar.projectKey=cwvj-mega-frontend
+    -Dsonar.projectKey=ybr-mega-frontend
     -Dsonar.sources=src
     -Dsonar.tests=src
     -Dsonar.test.inclusions=**/*.test.jsx
@@ -2695,8 +2697,8 @@ with:
 
 The **`with` block** passes configuration options to the SonarQube Scan Action. The `args` input supplies analysis parameters to the scanner.
 
-- **`projectBaseDir: cwvj-3tier-mega-project/frontend`** sets the frontend directory as the base directory for analysis. Relative source and coverage paths are resolved from this directory.
-- **`-Dsonar.projectKey=cwvj-mega-frontend`** identifies the SonarQube project that receives the analysis results. It must match the **frontend project** we created earlier in SonarQube.
+- **`projectBaseDir: ybr-3tier-mega-project/frontend`** sets the frontend directory as the base directory for analysis. Relative source and coverage paths are resolved from this directory.
+- **`-Dsonar.projectKey=ybr-mega-frontend`** identifies the SonarQube project that receives the analysis results. It must match the **frontend project** we created earlier in SonarQube.
 - **`-Dsonar.sources=src`** specifies the location of the frontend application source code.
 - **`-Dsonar.test.inclusions=**/*.test.jsx`:** Identifies files matching the `.test.jsx` naming convention as **test files**, allowing SonarQube to distinguish test code from application source code and apply the appropriate analysis rules.
 - **`-Dsonar.exclusions=**/*.test.jsx,src/test-setup.js`:** Excludes these files from **production source-code analysis**. Since our source and test files reside under the same `src` directory, we exclude `*.test.jsx` files from the source scope while retaining them in the test scope through `sonar.test.inclusions`. We also exclude `src/test-setup.js` because it contains **Vitest test-environment setup logic**, not application functionality.
@@ -2790,7 +2792,7 @@ These values are being used **only for demonstration purposes** so that we can o
 
 #### Step 1: Update the Backend Quality Gate
 
-Open the **`cwvj-backend-qg`** Quality Gate in SonarQube.
+Open the **`ybr-backend-qg`** Quality Gate in SonarQube.
 
 Locate the existing **Coverage → Overall Code** condition and change the value from **80% to 60%**.
 
@@ -2809,7 +2811,7 @@ Save the Quality Gate after making the change.
 
 #### Step 2: Update the Frontend Quality Gate
 
-Next, open the **`cwvj-frontend-qg`** Quality Gate.
+Next, open the **`ybr-frontend-qg`** Quality Gate.
 
 Change the existing **Coverage → Overall Code** condition from **80% to 40%**.
 
@@ -2973,7 +2975,7 @@ A **Dockerfile** is a text file containing a set of instructions that Docker use
 FROM eclipse-temurin:21-jre-noble
 
 # Add metadata to identify and describe the container image.
-LABEL org.opencontainers.image.title="CWVJ User Management API" \
+LABEL org.opencontainers.image.title="ybr User Management API" \
       org.opencontainers.image.description="Spring Boot backend for the Cloud With VarJosh GitHub Actions Mega Project" \
       org.opencontainers.image.vendor="Cloud With VarJosh"
 
@@ -3023,7 +3025,7 @@ We use a **JRE instead of a JDK** because our backend application has already be
 **2. `LABEL`**
 
 ```dockerfile
-LABEL org.opencontainers.image.title="CWVJ User Management API" \
+LABEL org.opencontainers.image.title="ybr User Management API" \
       org.opencontainers.image.description="Spring Boot backend for the Cloud With VarJosh GitHub Actions Mega Project" \
       org.opencontainers.image.vendor="Cloud With VarJosh"
 ```
@@ -3197,7 +3199,7 @@ Add the following step to the existing `backend-job`, **immediately after SonarQ
   uses: actions/upload-artifact@v7
   with:
     name: backend-jar
-    path: cwvj-3tier-mega-project/backend/target/user-management-api.jar
+    path: ybr-3tier-mega-project/backend/target/user-management-api.jar
     if-no-files-found: error
 ```
 
@@ -3218,7 +3220,7 @@ Add the following step to the existing `backend-job`, **immediately after SonarQ
 
 > **Important:** The `name` under `with:` is different from the `name` immediately preceding `uses:`. The latter is simply the **display name of the workflow step**, shown in the GitHub Actions UI. The `with.name` value is the actual **artifact identifier** used by GitHub Actions.
 
-> **Additional Note:** The `path` input is not restricted to individual files. We can upload an **entire directory**, multiple files, or files matching wildcard patterns. For example, specifying `cwvj-3tier-mega-project/backend/target/` would upload the contents of the target directory. We are deliberately specifying the JAR file here because it is the only build output required by our subsequent image-build job.
+> **Additional Note:** The `path` input is not restricted to individual files. We can upload an **entire directory**, multiple files, or files matching wildcard patterns. For example, specifying `ybr-3tier-mega-project/backend/target/` would upload the contents of the target directory. We are deliberately specifying the JAR file here because it is the only build output required by our subsequent image-build job.
 
 > **Production Insight:** This approach supports **build once, validate, and package the same artifact**. Rebuilding the application in a later job could produce a different artifact. Transferring the exact JAR that passed testing and quality analysis provides a more predictable promotion process.
 
@@ -3252,11 +3254,11 @@ backend-image-build-scan-job:
       uses: actions/download-artifact@v8
       with:
         name: backend-jar
-        path: cwvj-3tier-mega-project/backend
+        path: ybr-3tier-mega-project/backend
 
     # Verify that the downloaded JAR is available.
     - name: Verify backend JAR
-      working-directory: cwvj-3tier-mega-project/backend
+      working-directory: ybr-3tier-mega-project/backend
       run: ls -lh user-management-api.jar
 
     # Set up Java to run the Maven Help Plugin.
@@ -3269,7 +3271,7 @@ backend-image-build-scan-job:
     # Read the application version from pom.xml.
     - name: Read application version
       id: app-version
-      working-directory: cwvj-3tier-mega-project/backend
+      working-directory: ybr-3tier-mega-project/backend
       run: |
         VERSION=$(mvn --batch-mode help:evaluate \
           -Dexpression=project.version \
@@ -3292,20 +3294,20 @@ backend-image-build-scan-job:
     - name: Build backend container image
       uses: docker/build-push-action@v7
       with:
-        context: cwvj-3tier-mega-project/backend
-        file: cwvj-3tier-mega-project/backend/Dockerfile
-        tags: cwvj-mega-backend:${{ steps.image-tag.outputs.image_tag }}
+        context: ybr-3tier-mega-project/backend
+        file: ybr-3tier-mega-project/backend/Dockerfile
+        tags: ybr-mega-backend:${{ steps.image-tag.outputs.image_tag }}
         load: true
 
     # Display the locally built image for verification.
     - name: Verify backend container image
-      run: docker images cwvj-mega-backend
+      run: docker images ybr-mega-backend
 
     # Scan the container image for HIGH and CRITICAL vulnerabilities.
     - name: Scan backend container image with Trivy
       uses: aquasecurity/trivy-action@v0.36.0
       with:
-        image-ref: cwvj-mega-backend:${{ steps.image-tag.outputs.image_tag }}
+        image-ref: ybr-mega-backend:${{ steps.image-tag.outputs.image_tag }}
         severity: HIGH,CRITICAL
         exit-code: '1'
 ```
@@ -3340,7 +3342,7 @@ After the checkout step, the next step downloads the JAR produced by `backend-jo
   uses: actions/download-artifact@v8
   with:
     name: backend-jar
-    path: cwvj-3tier-mega-project/backend
+    path: ybr-3tier-mega-project/backend
 ```
 
 - **`actions/download-artifact@v8`** downloads an artifact uploaded earlier in the same workflow run.
@@ -3363,7 +3365,7 @@ Before building the image, we verify that the expected JAR is available:
 
 ```yaml
 - name: Verify backend JAR
-  working-directory: cwvj-3tier-mega-project/backend
+  working-directory: ybr-3tier-mega-project/backend
   run: ls -lh user-management-api.jar
 ```
 
@@ -3399,7 +3401,7 @@ The next step reads the application version from our Maven project:
 ```yaml
 - name: Read application version
   id: app-version
-  working-directory: cwvj-3tier-mega-project/backend
+  working-directory: ybr-3tier-mega-project/backend
   run: |
     VERSION=$(mvn --batch-mode help:evaluate \
       -Dexpression=project.version \
@@ -3486,9 +3488,9 @@ We can now build the backend container image:
 - name: Build backend container image
   uses: docker/build-push-action@v7
   with:
-    context: cwvj-3tier-mega-project/backend
-    file: cwvj-3tier-mega-project/backend/Dockerfile
-    tags: cwvj-mega-backend:${{ steps.image-tag.outputs.image_tag }}
+    context: ybr-3tier-mega-project/backend
+    file: ybr-3tier-mega-project/backend/Dockerfile
+    tags: ybr-mega-backend:${{ steps.image-tag.outputs.image_tag }}
     load: true
 ```
 
@@ -3509,10 +3511,10 @@ Before scanning the image, we verify that Docker has created it successfully:
 
 ```yaml
 - name: Verify backend container image
-  run: docker images cwvj-mega-backend
+  run: docker images ybr-mega-backend
 ```
 
-This displays the locally available images matching `cwvj-mega-backend`, allowing us to check that the image was created with the expected tag.
+This displays the locally available images matching `ybr-mega-backend`, allowing us to check that the image was created with the expected tag.
 
 The flow so far is:
 
@@ -3528,7 +3530,7 @@ Finally, we scan the container image for security vulnerabilities:
   uses: aquasecurity/trivy-action@v0.36.0
   with:
     scan-type: image
-    image-ref: cwvj-mega-backend:${{ steps.image-tag.outputs.image_tag }}
+    image-ref: ybr-mega-backend:${{ steps.image-tag.outputs.image_tag }}
     severity: HIGH,CRITICAL
     exit-code: '1'
 ```
@@ -3601,7 +3603,7 @@ Trivy identifies the operating system and Java application as separate scan targ
 
 ```text
 Target                                                    Type   Vulnerabilities
-cwvj-mega-backend:0.0.1-SNAPSHOT-8bc7f8f (ubuntu 24.04)  ubuntu        0
+ybr-mega-backend:0.0.1-SNAPSHOT-8bc7f8f (ubuntu 24.04)  ubuntu        0
 app/app.jar                                               jar           8
 ```
 
@@ -3690,7 +3692,7 @@ Add the following step immediately after the Maven build:
   with:
     version: v0.76.2
     scan-type: rootfs
-    scan-ref: cwvj-3tier-mega-project/backend/target
+    scan-ref: ybr-3tier-mega-project/backend/target
     scanners: vuln
     severity: HIGH,CRITICAL
     exit-code: '1'
@@ -3720,7 +3722,7 @@ In our case, the image scan exposed **8 HIGH and CRITICAL vulnerabilities in `ap
 
 In the previous task, Trivy identified **8 HIGH/CRITICAL vulnerabilities** in the Java application packaged inside our backend container image. We traced these findings to the **Jackson and Tomcat dependencies**.
 
-Open `cwvj-3tier-mega-project/backend/pom.xml`. Locate the existing `properties` section:
+Open `ybr-3tier-mega-project/backend/pom.xml`. Locate the existing `properties` section:
 
 ```xml
 <properties>
@@ -3755,7 +3757,7 @@ The fix happens **before the JAR is built**. When the workflow runs again, Maven
 git status
 
 # Stage the backend dependency changes.
-git add cwvj-3tier-mega-project/backend/pom.xml
+git add ybr-3tier-mega-project/backend/pom.xml
 
 # Commit the vulnerability fixes.
 git commit -m "fix(backend): update vulnerable Jackson and Tomcat versions"
@@ -3952,7 +3954,7 @@ In particular, our configuration provides the following functionality:
 
 - **Port `8080`:** Nginx listens on port `8080` instead of the default HTTP port `80`.
 - **Static content:** Serves the React production build from `/usr/share/nginx/html`.
-- **API reverse proxy:** Forwards requests beginning with `/api/` to our backend Kubernetes Service, `cwvj-backend`, on port `8080`.
+- **API reverse proxy:** Forwards requests beginning with `/api/` to our backend Kubernetes Service, `ybr-backend`, on port `8080`.
 - **React routing:** Uses `try_files` to serve `index.html` when a requested frontend route does not correspond to an existing static file. This supports **client-side routing** in our React application.
 
 > **Important:** The custom Nginx configuration connects our frontend and backend at runtime. The browser communicates with Nginx, and Nginx forwards API requests to the backend Kubernetes Service. This allows the frontend to use the **same origin for both static content and API requests**, avoiding the need for the browser to communicate directly with the backend Service.
@@ -4085,7 +4087,7 @@ When Docker builds this image, it starts with the official Nginx image, upgrades
 
 It also prepares the required filesystem permissions and configures Nginx to run as a **non-root user**.
 
-When a container starts, Nginx serves the React application on port `8080` and forwards requests under `/api/` to our **backend Kubernetes Service**, `cwvj-backend`.
+When a container starts, Nginx serves the React application on port `8080` and forwards requests under `/api/` to our **backend Kubernetes Service**, `ybr-backend`.
 
 The result is a **lightweight, security-conscious frontend container image**, ready to be scanned and published to Amazon ECR.
 
@@ -4102,7 +4104,7 @@ Add the following step to the existing `frontend-job`, **immediately after Sonar
   uses: actions/upload-artifact@v7
   with:
     name: frontend-dist
-    path: cwvj-3tier-mega-project/frontend/dist
+    path: ybr-3tier-mega-project/frontend/dist
     if-no-files-found: error
 ```
 
@@ -4119,7 +4121,7 @@ The step uploads the frontend build produced by our existing workflow:
   uses: actions/upload-artifact@v7
   with:
     name: frontend-dist
-    path: cwvj-3tier-mega-project/frontend/dist
+    path: ybr-3tier-mega-project/frontend/dist
     if-no-files-found: error
 ```
 
@@ -4162,17 +4164,17 @@ frontend-image-build-scan-job:
       uses: actions/download-artifact@v8
       with:
         name: frontend-dist
-        path: cwvj-3tier-mega-project/frontend/dist
+        path: ybr-3tier-mega-project/frontend/dist
 
     # Verify that the frontend build artifact is available.
     - name: Verify frontend build
-      working-directory: cwvj-3tier-mega-project/frontend
+      working-directory: ybr-3tier-mega-project/frontend
       run: ls -lah dist
 
     # Read the application version from package.json.
     - name: Read application version
       id: app-version
-      working-directory: cwvj-3tier-mega-project/frontend
+      working-directory: ybr-3tier-mega-project/frontend
       run: |
         VERSION=$(node -p "require('./package.json').version")
         echo "version=$VERSION" >> "$GITHUB_OUTPUT"
@@ -4190,21 +4192,21 @@ frontend-image-build-scan-job:
     - name: Build frontend container image
       uses: docker/build-push-action@v7
       with:
-        context: cwvj-3tier-mega-project/frontend
-        file: cwvj-3tier-mega-project/frontend/Dockerfile
-        tags: cwvj-mega-frontend:${{ steps.image-tag.outputs.image_tag }}
+        context: ybr-3tier-mega-project/frontend
+        file: ybr-3tier-mega-project/frontend/Dockerfile
+        tags: ybr-mega-frontend:${{ steps.image-tag.outputs.image_tag }}
         load: true
 
     # Display the locally built container image for verification.
     - name: Verify frontend container image
-      run: docker images cwvj-mega-frontend
+      run: docker images ybr-mega-frontend
 
     # Scan the container image for HIGH and CRITICAL vulnerabilities.
     - name: Scan frontend container image with Trivy
       uses: aquasecurity/trivy-action@v0.36.0
       with:
         scan-type: image
-        image-ref: cwvj-mega-frontend:${{ steps.image-tag.outputs.image_tag }}
+        image-ref: ybr-mega-frontend:${{ steps.image-tag.outputs.image_tag }}
         severity: HIGH,CRITICAL
         exit-code: '1'
 ```
@@ -4236,7 +4238,7 @@ The first step after checkout retrieves the frontend build produced by `frontend
   uses: actions/download-artifact@v8
   with:
     name: frontend-dist
-    path: cwvj-3tier-mega-project/frontend/dist
+    path: ybr-3tier-mega-project/frontend/dist
 ```
 
 - **`actions/download-artifact@v8`** downloads an artifact uploaded earlier in the same workflow run.
@@ -4251,7 +4253,7 @@ Before building the image, we verify that the expected files are available:
 
 ```yaml
 - name: Verify frontend build
-  working-directory: cwvj-3tier-mega-project/frontend
+  working-directory: ybr-3tier-mega-project/frontend
   run: ls -lah dist
 ```
 
@@ -4270,7 +4272,7 @@ First, read the application version:
 ```yaml
 - name: Read application version
   id: app-version
-  working-directory: cwvj-3tier-mega-project/frontend
+  working-directory: ybr-3tier-mega-project/frontend
   run: |
     VERSION=$(node -p "require('./package.json').version")
 
@@ -4322,9 +4324,9 @@ We can now build the image using the **Docker Build and Push Action**:
 - name: Build frontend container image
   uses: docker/build-push-action@v7
   with:
-    context: cwvj-3tier-mega-project/frontend
-    file: cwvj-3tier-mega-project/frontend/Dockerfile
-    tags: cwvj-mega-frontend:${{ steps.image-tag.outputs.image_tag }}
+    context: ybr-3tier-mega-project/frontend
+    file: ybr-3tier-mega-project/frontend/Dockerfile
+    tags: ybr-mega-frontend:${{ steps.image-tag.outputs.image_tag }}
     load: true
 ```
 
@@ -4342,10 +4344,10 @@ Before scanning, we verify that Docker has created the image:
 
 ```yaml
 - name: Verify frontend container image
-  run: docker images cwvj-mega-frontend
+  run: docker images ybr-mega-frontend
 ```
 
-This command lists locally available images matching `cwvj-mega-frontend`, allowing us to check that the image exists and has the expected tag.
+This command lists locally available images matching `ybr-mega-frontend`, allowing us to check that the image exists and has the expected tag.
 
 ---
 
@@ -4356,7 +4358,7 @@ Finally, we scan the image for security vulnerabilities:
   uses: aquasecurity/trivy-action@v0.36.0
   with:
     scan-type: image
-    image-ref: cwvj-mega-frontend:${{ steps.image-tag.outputs.image_tag }}
+    image-ref: ybr-mega-frontend:${{ steps.image-tag.outputs.image_tag }}
     severity: HIGH,CRITICAL
     exit-code: '1'
 ```
@@ -4422,7 +4424,7 @@ When the workflow runs, observe the new **`frontend-image-build-scan-job`** and 
 | **Verify frontend build** | Confirms that the expected production files are available in the `dist` directory. |
 | **Generate image tag** | Combines the application version from `package.json` with the short Git commit SHA. |
 | **Build frontend container image** | Builds the image using the existing frontend Dockerfile and loads it into the runner's local Docker image store using `load: true`. |
-| **Verify frontend container image** | Displays the locally available `cwvj-mega-frontend` image and its generated tag. |
+| **Verify frontend container image** | Displays the locally available `ybr-mega-frontend` image and its generated tag. |
 | **Trivy image scan** | Scans the built image for **HIGH and CRITICAL vulnerabilities** using `scan-type: image`. |
 
 The Trivy scan is configured with:
@@ -4477,16 +4479,16 @@ Amazon ECR is a managed container image registry that allows us to store and man
 
 Open the AWS Console, navigate to **Amazon ECR → Repositories → Create repository**, and create the backend repository with the following configuration:
 
-- **Repository name:** `cwvj-mega-backend`
+- **Repository name:** `ybr-mega-backend`
 - **Visibility:** Private
 - **Image tag mutability:** Immutable
 - **Encryption:** AES-256 (default)
 
 Keep the remaining settings at their defaults for this project and create the repository.
 
-Next, create the **frontend** repository using the same settings, changing only the repository name to **`cwvj-mega-frontend`**.
+Next, create the **frontend** repository using the same settings, changing only the repository name to **`ybr-mega-frontend`**.
 
-We will publish images using our existing application-version and Git commit SHA tags, for example, `cwvj-mega-backend:0.0.1-SNAPSHOT-8048730`. Later, we will capture the image digest from ECR and use it to identify the exact image deployed across environments.
+We will publish images using our existing application-version and Git commit SHA tags, for example, `ybr-mega-backend:0.0.1-SNAPSHOT-8048730`. Later, we will capture the image digest from ECR and use it to identify the exact image deployed across environments.
 
 > **Production Insight:** Prefer **immutable image tags** to prevent an existing tag from being overwritten. Our tags combine the application version with a Git commit SHA, so different commits normally produce different tags. However, the SHA-based naming convention alone does not make a tag immutable; ECR must enforce that protection.
 >
@@ -4656,7 +4658,7 @@ Let's create the permissions policy first, then create the role and associate th
 
 Navigate to **IAM → Policies → Create policy → JSON** and use the following configuration.
 
-**Policy name:** `CWVJGitHubActionsECRPushPolicy`
+**Policy name:** `ybrGitHubActionsECRPushPolicy`
 
 ```json
 {
@@ -4682,8 +4684,8 @@ Navigate to **IAM → Policies → Create policy → JSON** and use the followin
         "ecr:UploadLayerPart"
       ],
       "Resource": [
-        "arn:aws:ecr:ap-south-1:497613475050:repository/cwvj-mega-backend",
-        "arn:aws:ecr:ap-south-1:497613475050:repository/cwvj-mega-frontend"
+        "arn:aws:ecr:ap-south-1:497613475050:repository/ybr-mega-backend",
+        "arn:aws:ecr:ap-south-1:497613475050:repository/ybr-mega-frontend"
       ]
     }
   ]
@@ -4704,7 +4706,7 @@ Review the policy and create it.
 
 Navigate to **IAM → Roles → Create role → Custom trust policy**.
 
-**Role name:** `CWVJGitHubActionsECRPushRole`
+**Role name:** `ybrGitHubActionsECRPushRole`
 
 Use the following trust policy:
 
@@ -4776,7 +4778,7 @@ Notice that the subject uses the repository's **immutable owner and repository I
 
 ##### 3.3 Associate the Permissions Policy with the Role
 
-After creating the role, open `CWVJGitHubActionsECRPushRole`, navigate to its permissions section, and attach the policy we created in Step 3.1: `CWVJGitHubActionsECRPushPolicy`.
+After creating the role, open `ybrGitHubActionsECRPushRole`, navigate to its permissions section, and attach the policy we created in Step 3.1: `ybrGitHubActionsECRPushPolicy`.
 
 The role now has both parts of the access model:
 
@@ -4818,15 +4820,15 @@ Add the following steps to the existing `backend-image-build-scan-job`, **immedi
     IMAGE_TAG: ${{ steps.image-tag.outputs.image_tag }}
   run: |
     docker save \
-      -o cwvj-mega-backend.tar \
-      "cwvj-mega-backend:${IMAGE_TAG}"
+      -o ybr-mega-backend.tar \
+      "ybr-mega-backend:${IMAGE_TAG}"
 
 # Upload the exact scanned image so a later job can use the same image.
 - name: Upload backend container image
   uses: actions/upload-artifact@v7
   with:
     name: backend-container-image
-    path: cwvj-mega-backend.tar
+    path: ybr-mega-backend.tar
     if-no-files-found: error
 ```
 
@@ -4845,18 +4847,18 @@ The first step saves the container image that passed the Trivy scan as a Docker 
     IMAGE_TAG: ${{ steps.image-tag.outputs.image_tag }}
   run: |
     docker save \
-      -o cwvj-mega-backend.tar \
-      "cwvj-mega-backend:${IMAGE_TAG}"
+      -o ybr-mega-backend.tar \
+      "ybr-mega-backend:${IMAGE_TAG}"
 ```
 
 - **`env`:** Defines an environment variable named `IMAGE_TAG` and assigns it the output generated by the earlier `image-tag` step. We use this intermediate environment variable instead of directly interpolating the GitHub expression inside the shell script, following GitHub's recommended approach for handling potentially untrusted values.
 - **`docker save`:** Exports a Docker image, including its layers and image metadata, into an archive that can later be loaded back into Docker.
-- **`-o cwvj-mega-backend.tar`:** Specifies the output archive file, created in the runner's current working directory.
-- **`"cwvj-mega-backend:${IMAGE_TAG}"`:** Identifies the exact image to save. The shell expands `IMAGE_TAG` at runtime, reusing the tag generated by the earlier `image-tag` step rather than generating a new tag. Quoting ensures the expanded value is treated as a single argument.
+- **`-o ybr-mega-backend.tar`:** Specifies the output archive file, created in the runner's current working directory.
+- **`"ybr-mega-backend:${IMAGE_TAG}"`:** Identifies the exact image to save. The shell expands `IMAGE_TAG` at runtime, reusing the tag generated by the earlier `image-tag` step rather than generating a new tag. Quoting ensures the expanded value is treated as a single argument.
 - **`|`:** YAML's literal block scalar indicator, which allows the `run` field to contain a multiline shell script.
 - **Trailing `\`:** A shell line-continuation character that allows the Docker command to span multiple lines.
 
-For example, if the generated tag is `0.0.1-SNAPSHOT-8048730`, Docker saves the image `cwvj-mega-backend:0.0.1-SNAPSHOT-8048730`.
+For example, if the generated tag is `0.0.1-SNAPSHOT-8048730`, Docker saves the image `ybr-mega-backend:0.0.1-SNAPSHOT-8048730`.
 
 At this point, the archive exists only in the current runner's workspace. **It has not yet been transferred to another job.** The next step uploads the archive as a GitHub Actions artifact so the publishing job can retrieve the same scanned image.
 
@@ -4870,18 +4872,18 @@ The second step uploads the Docker archive as a GitHub Actions artifact so anoth
   uses: actions/upload-artifact@v7
   with:
     name: backend-container-image
-    path: cwvj-mega-backend.tar
+    path: ybr-mega-backend.tar
     if-no-files-found: error
 ```
 
 - **`actions/upload-artifact@v7`** uploads a file produced during the workflow run so another job can access it, even when that job runs on a different runner.
 - **`name: backend-container-image`** assigns the artifact its name. The next job uses this name to download it.
-- **`path: cwvj-mega-backend.tar`** specifies the Docker archive created by the preceding `docker save` command.
+- **`path: ybr-mega-backend.tar`** specifies the Docker archive created by the preceding `docker save` command.
 - **`if-no-files-found: error`** fails the step if the archive is missing, preventing the workflow from silently continuing without the image required by the next job.
 
 > **Note:** Notice that we are using a **full relative directory path** when uploading the backend JAR, but only the **filename** when uploading the Docker archive. This is because Maven generates the JAR inside the backend project's `target` directory, whereas `docker save` creates the TAR archive in the runner's **current working directory (`GITHUB_WORKSPACE`)** because we haven't specified another output directory.
 
-**Important:** `cwvj-mega-backend.tar` is the **filename**, while `backend-container-image` is the **GitHub Actions artifact name**.
+**Important:** `ybr-mega-backend.tar` is the **filename**, while `backend-container-image` is the **GitHub Actions artifact name**.
 
 The next job can download the artifact using the same name:
 
@@ -4899,7 +4901,7 @@ The next job can download the artifact using the same name:
 The next job can then restore the Docker image:
 
 ```bash
-docker load -i cwvj-mega-backend.tar
+docker load -i ybr-mega-backend.tar
 ```
 
 This loads the image from the archive into the local Docker image store. The workflow can then tag it for Amazon ECR and push it **without rebuilding the image**.
@@ -4936,7 +4938,7 @@ Before running this job, ensure that the following **repository variables** are 
 |---|---|
 | `AWS_REGION` | `ap-south-1` |
 | `AWS_ACCOUNT_ID` | `497613475050` |
-| `AWS_ROLE_ARN` | `arn:aws:iam::497613475050:role/CWVJGitHubActionsECRPushRole` |
+| `AWS_ROLE_ARN` | `arn:aws:iam::497613475050:role/ybrGitHubActionsECRPushRole` |
 
 > **Note:** Replace the example values with your **actual AWS region, account ID, and IAM role ARN**.
 
@@ -4965,13 +4967,13 @@ backend-ecr-push-job:
 
     # Load the exact Docker image produced and scanned by the previous job.
     - name: Load backend container image
-      run: docker load -i cwvj-mega-backend.tar
+      run: docker load -i ybr-mega-backend.tar
 
     # Verify that the expected image and tag are available.
     - name: Verify backend container image
       env:
         IMAGE_TAG: ${{ needs.backend-image-build-scan-job.outputs.image-tag }}
-      run: docker image inspect "cwvj-mega-backend:${IMAGE_TAG}"
+      run: docker image inspect "ybr-mega-backend:${IMAGE_TAG}"
 
     # Authenticate to AWS using GitHub OIDC and the IAM role created earlier.
     - name: Configure AWS credentials
@@ -4998,8 +5000,8 @@ backend-ecr-push-job:
         ECR_REGISTRY="${{ vars.AWS_ACCOUNT_ID }}.dkr.ecr.${{ vars.AWS_REGION }}.amazonaws.com"
 
         docker tag \
-          "cwvj-mega-backend:${IMAGE_TAG}" \
-          "${ECR_REGISTRY}/cwvj-mega-backend:${IMAGE_TAG}"
+          "ybr-mega-backend:${IMAGE_TAG}" \
+          "${ECR_REGISTRY}/ybr-mega-backend:${IMAGE_TAG}"
 
     # Push the exact image that was built and scanned earlier.
     - name: Push backend image to Amazon ECR
@@ -5009,7 +5011,7 @@ backend-ecr-push-job:
         ECR_REGISTRY="${{ vars.AWS_ACCOUNT_ID }}.dkr.ecr.${{ vars.AWS_REGION }}.amazonaws.com"
 
         docker push \
-          "${ECR_REGISTRY}/cwvj-mega-backend:${IMAGE_TAG}"
+          "${ECR_REGISTRY}/ybr-mega-backend:${IMAGE_TAG}"
 ```
 
 
@@ -5045,7 +5047,7 @@ permissions:
 ```
 
 - **`permissions`:** Defines the permissions available to the job, including those granted to `GITHUB_TOKEN` and the ability to request an OIDC token. When permissions are explicitly specified, any permission not listed is set to `none`.
-- **`id-token: write`:** Allows the job to request a **GitHub OIDC token**. The `Configure AWS credentials` step presents this token to Amazon STS to assume the IAM role `CWVJGitHubActionsECRPushRole` and obtain temporary AWS credentials.
+- **`id-token: write`:** Allows the job to request a **GitHub OIDC token**. The `Configure AWS credentials` step presents this token to Amazon STS to assume the IAM role `ybrGitHubActionsECRPushRole` and obtain temporary AWS credentials.
 
 > **Important:** `id-token: write` only allows GitHub Actions to **request an OIDC token**. It does **not** grant permission to access or modify AWS resources. AWS access depends on the IAM role's **trust policy** (who can assume it) and **permissions policies** (what the assumed role can do).
 
@@ -5080,7 +5082,7 @@ Each job normally runs on a **separate runner with its own workspace**. Uploadin
 
 **Remember the distinction:**
 - **Artifact name:** `backend-container-image`, used by GitHub Actions to locate the artifact.
-- **File inside the artifact:** `cwvj-mega-backend.tar`, used by the subsequent Docker command.
+- **File inside the artifact:** `ybr-mega-backend.tar`, used by the subsequent Docker command.
 
 The next step loads this archive into Docker so the image can be tagged for Amazon ECR and pushed **without rebuilding it**.
 
@@ -5089,7 +5091,7 @@ The next step loads this archive into Docker so the image can be tagged for Amaz
 ```yaml
 # Load the exact Docker image built and scanned by the previous job.
 - name: Load backend container image
-  run: docker load -i cwvj-mega-backend.tar
+  run: docker load -i ybr-mega-backend.tar
 ```
 
 - **`name`** identifies the step in the GitHub Actions workflow logs.
@@ -5098,7 +5100,7 @@ The next step loads this archive into Docker so the image can be tagged for Amaz
 
 After loading, the image is available locally with its **original repository name and tag**, for example:
 
-`cwvj-mega-backend:0.0.1-SNAPSHOT-8048730`
+`ybr-mega-backend:0.0.1-SNAPSHOT-8048730`
 
 We can now tag and push this image to Amazon ECR **without rebuilding it**.
 
@@ -5115,11 +5117,11 @@ We can now tag and push this image to Amazon ECR **without rebuilding it**.
 - name: Verify backend container image
   env:
     IMAGE_TAG: ${{ needs.backend-image-build-scan-job.outputs.image-tag }}
-  run: docker images cwvj-mega-backend:${IMAGE_TAG}
+  run: docker images ybr-mega-backend:${IMAGE_TAG}
 ```
 
 - **`docker images`** lists Docker images available in the runner's local image store.
-- **`cwvj-mega-backend:${IMAGE_TAG}`** specifies the exact repository and tag we want to display, using the tag generated in the previous job.
+- **`ybr-mega-backend:${IMAGE_TAG}`** specifies the exact repository and tag we want to display, using the tag generated in the previous job.
 
 If the image exists, Docker displays its **repository, tag, image ID, creation time, and size**.
 
@@ -5139,7 +5141,7 @@ This provides a convenient way to verify visually in the GitHub Actions logs tha
 ```
 
 - **`aws-actions/configure-aws-credentials@v6`** uses GitHub OIDC to request temporary AWS credentials by assuming the specified IAM role.
-- **`role-to-assume`** specifies the IAM role GitHub Actions should assume. `${{ vars.AWS_ROLE_ARN }}` reads the `AWS_ROLE_ARN` repository variable configured under **Settings → Secrets and variables → Actions → Variables**. In our setup, its value is `arn:aws:iam::497613475050:role/CWVJGitHubActionsECRPushRole`.
+- **`role-to-assume`** specifies the IAM role GitHub Actions should assume. `${{ vars.AWS_ROLE_ARN }}` reads the `AWS_ROLE_ARN` repository variable configured under **Settings → Secrets and variables → Actions → Variables**. In our setup, its value is `arn:aws:iam::497613475050:role/ybrGitHubActionsECRPushRole`.
 - **`aws-region`** specifies the AWS region in which the workflow will operate. `${{ vars.AWS_REGION }}` reads the `AWS_REGION` repository variable, set to `ap-south-1` (Mumbai).
 - Once the step succeeds, the action makes the temporary credentials available to subsequent steps, allowing the AWS CLI to interact with AWS services according to the IAM role's permissions.
 
@@ -5203,8 +5205,8 @@ The IAM role must also have the required ECR permissions:
     ECR_REGISTRY="${{ vars.AWS_ACCOUNT_ID }}.dkr.ecr.${{ vars.AWS_REGION }}.amazonaws.com"
 
     docker tag \
-      "cwvj-mega-backend:${IMAGE_TAG}" \
-      "${ECR_REGISTRY}/cwvj-mega-backend:${IMAGE_TAG}"
+      "ybr-mega-backend:${IMAGE_TAG}" \
+      "${ECR_REGISTRY}/ybr-mega-backend:${IMAGE_TAG}"
 ```
 
 Before pushing the local image to ECR, we must **tag it with the destination registry and repository name**.
@@ -5212,12 +5214,12 @@ Before pushing the local image to ECR, we must **tag it with the destination reg
 - **`IMAGE_TAG`** retrieves the `image-tag` Job Output from `backend-image-build-scan-job` using the `needs` context. This value originates from the `image-tag` step in the upstream job and is reused here rather than generated again.
 - **`ECR_REGISTRY`** constructs the ECR registry endpoint using the `AWS_ACCOUNT_ID` and `AWS_REGION` repository variables. In our setup, the resulting endpoint is `497613475050.dkr.ecr.ap-south-1.amazonaws.com`.
 - **`docker tag`** adds a new name to the existing local image. It does **not rebuild the image or modify its filesystem**.
-- **Source image:** `cwvj-mega-backend:${IMAGE_TAG}` identifies the image restored from the Docker archive.
-- **Destination image:** `${ECR_REGISTRY}/cwvj-mega-backend:${IMAGE_TAG}` adds the ECR registry endpoint and repository name while preserving the same tag.
+- **Source image:** `ybr-mega-backend:${IMAGE_TAG}` identifies the image restored from the Docker archive.
+- **Destination image:** `${ECR_REGISTRY}/ybr-mega-backend:${IMAGE_TAG}` adds the ECR registry endpoint and repository name while preserving the same tag.
 
 For example, if `IMAGE_TAG` is `0.0.1-SNAPSHOT-8048730`, the destination reference becomes:
 
-`497613475050.dkr.ecr.ap-south-1.amazonaws.com/cwvj-mega-backend:0.0.1-SNAPSHOT-8048730`
+`497613475050.dkr.ecr.ap-south-1.amazonaws.com/ybr-mega-backend:0.0.1-SNAPSHOT-8048730`
 
 > **Important:** We reuse the tag generated by the upstream job so the image published to ECR retains the same application version and commit SHA as the image that was built and scanned.
 
@@ -5238,7 +5240,7 @@ The application version identifies the release, while the short commit SHA ident
     ECR_REGISTRY="${{ vars.AWS_ACCOUNT_ID }}.dkr.ecr.${{ vars.AWS_REGION }}.amazonaws.com"
 
     docker push \
-      "${ECR_REGISTRY}/cwvj-mega-backend:${IMAGE_TAG}"
+      "${ECR_REGISTRY}/ybr-mega-backend:${IMAGE_TAG}"
 ```
 
 - **`IMAGE_TAG`** retrieves the **Job Output** from `backend-image-build-scan-job`. This passes the tag generated during the original build to the publishing job, ensuring we use the same tag rather than generating it again.
@@ -5248,13 +5250,13 @@ The application version identifies the release, while the short commit SHA ident
 
 For example, Docker pushes:
 
-`497613475050.dkr.ecr.ap-south-1.amazonaws.com/cwvj-mega-backend:0.0.1-SNAPSHOT-8048730`
+`497613475050.dkr.ecr.ap-south-1.amazonaws.com/ybr-mega-backend:0.0.1-SNAPSHOT-8048730`
 
 > **How do we ensure it is the same image?** The previous job uses `docker save` to package the built and scanned image into an artifact. This job downloads that artifact and uses `docker load` to restore the image, including its original tag. The **artifact carries the actual image**, while the **Job Output carries the tag generated during the build**. Together, they ensure that we push the previously built and scanned image using its original tag, without rebuilding it.
 
 **For this operation to succeed:**
 - Docker must be authenticated to the correct ECR registry.
-- The IAM role must have the required ECR upload permissions for `cwvj-mega-backend`.
+- The IAM role must have the required ECR upload permissions for `ybr-mega-backend`.
 - The repository must exist in the specified AWS account and region.
 
 We configured the repository and IAM permissions during the earlier Stage 8 setup.
@@ -5310,15 +5312,15 @@ Add the following steps **immediately after the Trivy image scan step**, so the 
     IMAGE_TAG: ${{ steps.image-tag.outputs.image_tag }}
   run: |
     docker save \
-      -o cwvj-mega-frontend.tar \
-      "cwvj-mega-frontend:${IMAGE_TAG}"
+      -o ybr-mega-frontend.tar \
+      "ybr-mega-frontend:${IMAGE_TAG}"
 
 # Upload the exact scanned image so a later job can use the same image.
 - name: Upload frontend container image
   uses: actions/upload-artifact@v7
   with:
     name: frontend-container-image
-    path: cwvj-mega-frontend.tar
+    path: ybr-mega-frontend.tar
     if-no-files-found: error
 ```
 
@@ -5349,11 +5351,11 @@ Add the following new job at the same level as `frontend-job` and `frontend-imag
 
       # Load the exact Docker image produced and scanned by the previous job.
       - name: Load frontend container image
-        run: docker load -i cwvj-mega-frontend.tar
+        run: docker load -i ybr-mega-frontend.tar
 
       # Verify that the expected image and tag are available.
       - name: Verify frontend container image
-        run: docker images cwvj-mega-frontend
+        run: docker images ybr-mega-frontend
 
       # Authenticate to AWS using GitHub OIDC and the IAM role created earlier.
       - name: Configure AWS credentials
@@ -5380,8 +5382,8 @@ Add the following new job at the same level as `frontend-job` and `frontend-imag
           ECR_REGISTRY="${{ vars.AWS_ACCOUNT_ID }}.dkr.ecr.${{ vars.AWS_REGION }}.amazonaws.com"
 
           docker tag \
-            "cwvj-mega-frontend:${IMAGE_TAG}" \
-            "${ECR_REGISTRY}/cwvj-mega-frontend:${IMAGE_TAG}"
+            "ybr-mega-frontend:${IMAGE_TAG}" \
+            "${ECR_REGISTRY}/ybr-mega-frontend:${IMAGE_TAG}"
 
       # Push the exact image that was built and scanned earlier.
       - name: Push frontend image to Amazon ECR
@@ -5391,10 +5393,10 @@ Add the following new job at the same level as `frontend-job` and `frontend-imag
           ECR_REGISTRY="${{ vars.AWS_ACCOUNT_ID }}.dkr.ecr.${{ vars.AWS_REGION }}.amazonaws.com"
 
           docker push \
-            "${ECR_REGISTRY}/cwvj-mega-frontend:${IMAGE_TAG}"
+            "${ECR_REGISTRY}/ybr-mega-frontend:${IMAGE_TAG}"
 ```
 
-Both jobs reuse the repository variables configured earlier: `AWS_ROLE_ARN`, `AWS_REGION`, and `AWS_ACCOUNT_ID`. No additional AWS credentials or IAM role are required, provided the existing role's trust policy permits the frontend workflow to assume it and its permissions policy allows pushing to `cwvj-mega-frontend`.
+Both jobs reuse the repository variables configured earlier: `AWS_ROLE_ARN`, `AWS_REGION`, and `AWS_ACCOUNT_ID`. No additional AWS credentials or IAM role are required, provided the existing role's trust policy permits the frontend workflow to assume it and its permissions policy allows pushing to `ybr-mega-frontend`.
 
 After these changes, the frontend workflow follows the same pattern as the backend:
 
@@ -5461,7 +5463,7 @@ Once the workflow succeeds, navigate to **Amazon ECR → Private registry → Re
 
 | Verification | Backend | Frontend |
 |---|---|---|
-| Repository | `cwvj-mega-backend` | `cwvj-mega-frontend` |
+| Repository | `ybr-mega-backend` | `ybr-mega-frontend` |
 | Image tag | Application version + short commit SHA | Application version + short commit SHA |
 | Image digest | Verify the published digest | Verify the published digest |
 | Push timestamp | Check the latest image | Check the latest image |
@@ -5480,7 +5482,7 @@ You can also inspect both repositories using the AWS CLI, provided your local AW
 
 ```bash
 aws ecr describe-images \
-  --repository-name cwvj-mega-backend \
+  --repository-name ybr-mega-backend \
   --region ap-south-1 \
   --query 'imageDetails[*].[imageTags,imageDigest,imagePushedAt]' \
   --output table
@@ -5490,7 +5492,7 @@ aws ecr describe-images \
 
 ```bash
 aws ecr describe-images \
-  --repository-name cwvj-mega-frontend \
+  --repository-name ybr-mega-frontend \
   --region ap-south-1 \
   --query 'imageDetails[*].[imageTags,imageDigest,imagePushedAt]' \
   --output table
@@ -5525,9 +5527,9 @@ If a step fails, open the failed job in GitHub Actions and inspect its logs.
 |---|---|
 | **AWS credential configuration** | GitHub OIDC provider, IAM role trust policy, `AWS_ROLE_ARN`, and repository or branch restrictions. |
 | **ECR login** | `AWS_REGION`, `AWS_ACCOUNT_ID`, and the role's `ecr:GetAuthorizationToken` permission. |
-| **Backend image push** | `cwvj-mega-backend` repository, upload permissions, generated tag, and whether the immutable tag already exists. |
-| **Frontend image push** | `cwvj-mega-frontend` repository, upload permissions, generated tag, and whether the immutable tag already exists. |
-| **Artifact download or image loading** | Matching artifact names, successful artifact uploads, and the expected archive filenames: `cwvj-mega-backend.tar` or `cwvj-mega-frontend.tar`. |
+| **Backend image push** | `ybr-mega-backend` repository, upload permissions, generated tag, and whether the immutable tag already exists. |
+| **Frontend image push** | `ybr-mega-frontend` repository, upload permissions, generated tag, and whether the immutable tag already exists. |
+| **Artifact download or image loading** | Matching artifact names, successful artifact uploads, and the expected archive filenames: `ybr-mega-backend.tar` or `ybr-mega-frontend.tar`. |
 | **Trivy scan** | Review the findings and resolve the relevant vulnerabilities before publishing. |
 
 > **Important:** Do not weaken IAM permissions or disable tag immutability simply to make a failed run succeed. Identify the actual cause and apply the appropriate fix.
@@ -5559,7 +5561,7 @@ We will use **GitHub OIDC** for AWS authentication, separate **DEV and PROD IAM 
 
 GitHub Actions needs **AWS identity and permissions** before it can interact with our EKS cluster during deployment. We will create two dedicated IAM roles, one for DEV and one for PROD, and attach the required IAM policy to each role.
 
-- **IAM roles:** `CWVJGitHubActionsEKSDeployDevRole` and `CWVJGitHubActionsEKSDeployProdRole` provide separate AWS identities for the DEV and PROD deployment workflows through **GitHub OIDC**, without requiring long-lived AWS access keys.
+- **IAM roles:** `ybrGitHubActionsEKSDeployDevRole` and `ybrGitHubActionsEKSDeployProdRole` provide separate AWS identities for the DEV and PROD deployment workflows through **GitHub OIDC**, without requiring long-lived AWS access keys.
 - **IAM policy:** Defines which AWS API actions each role can perform. In this task, it grants access to EKS cluster metadata and ECR image metadata.
 - **EKS access and Kubernetes RBAC:** Control how each authenticated role accesses the Kubernetes API and which Kubernetes resources it can manage. We configure these separately in the following tasks, keeping DEV and PROD access appropriately scoped.
 
@@ -5576,7 +5578,7 @@ The deployment workflows need to identify the target EKS cluster and resolve the
 
 Since both DEV and PROD use the **same EKS cluster and ECR repositories**, we can create **one shared IAM policy** and attach it to both deployment roles.
 
-Create an IAM policy named **`CWVJGitHubActionsEKSDeployPolicy`** with the following JSON:
+Create an IAM policy named **`ybrGitHubActionsEKSDeployPolicy`** with the following JSON:
 
 ```json
 {
@@ -5586,15 +5588,15 @@ Create an IAM policy named **`CWVJGitHubActionsEKSDeployPolicy`** with the follo
       "Sid": "DescribeEKSCluster",
       "Effect": "Allow",
       "Action": "eks:DescribeCluster",
-      "Resource": "arn:aws:eks:ap-south-1:497613475050:cluster/cwvj-mega-demo-eks"
+      "Resource": "arn:aws:eks:ap-south-1:497613475050:cluster/ybr-mega-demo-eks"
     },
     {
       "Sid": "ReadPublishedECRImageMetadata",
       "Effect": "Allow",
       "Action": "ecr:DescribeImages",
       "Resource": [
-        "arn:aws:ecr:ap-south-1:497613475050:repository/cwvj-mega-backend",
-        "arn:aws:ecr:ap-south-1:497613475050:repository/cwvj-mega-frontend"
+        "arn:aws:ecr:ap-south-1:497613475050:repository/ybr-mega-backend",
+        "arn:aws:ecr:ap-south-1:497613475050:repository/ybr-mega-frontend"
       ]
     }
   ]
@@ -5627,14 +5629,14 @@ The IAM policy created in the previous step defines **what a role can do in AWS*
 
 We will create two dedicated IAM roles so that DEV and PROD deployments use **separate AWS identities and trust policies**:
 
-- **DEV role:** `CWVJGitHubActionsEKSDeployDevRole`
-- **PROD role:** `CWVJGitHubActionsEKSDeployProdRole`
+- **DEV role:** `ybrGitHubActionsEKSDeployDevRole`
+- **PROD role:** `ybrGitHubActionsEKSDeployProdRole`
 
-Both roles will use the shared **`CWVJGitHubActionsEKSDeployPolicy`** created in the previous step. However, each role's trust policy will permit assumption only through its corresponding GitHub Environment.
+Both roles will use the shared **`ybrGitHubActionsEKSDeployPolicy`** created in the previous step. However, each role's trust policy will permit assumption only through its corresponding GitHub Environment.
 
 ##### Create the DEV role
 
-Create an IAM role named **`CWVJGitHubActionsEKSDeployDevRole`** and configure its trust policy as follows:
+Create an IAM role named **`ybrGitHubActionsEKSDeployDevRole`** and configure its trust policy as follows:
 
 ```json
 {
@@ -5659,7 +5661,7 @@ Create an IAM role named **`CWVJGitHubActionsEKSDeployDevRole`** and configure i
 
 ##### Create the PROD role
 
-Create another IAM role named **`CWVJGitHubActionsEKSDeployProdRole`** and configure its trust policy as follows:
+Create another IAM role named **`ybrGitHubActionsEKSDeployProdRole`** and configure its trust policy as follows:
 
 ```json
 {
@@ -5699,18 +5701,18 @@ Create another IAM role named **`CWVJGitHubActionsEKSDeployProdRole`** and confi
 
 > **Production Insight:** An environment-based trust policy does not, by itself, restrict which branches can deploy. Configure **GitHub Environment protection rules and deployment branch restrictions** for `dev` and `prod`. This allows the DEV environment to accept the intended feature, bugfix, and hotfix branches while applying stricter controls to production deployments.
 
-Finally, attach **`CWVJGitHubActionsEKSDeployPolicy`** to both IAM roles. The roles now share the required AWS-level permissions while maintaining **separate trust relationships** for DEV and PROD.
+Finally, attach **`ybrGitHubActionsEKSDeployPolicy`** to both IAM roles. The roles now share the required AWS-level permissions while maintaining **separate trust relationships** for DEV and PROD.
 
 
 ---
 
 #### 1.3 Associate the Policy with Both Roles
 
-- Attach **`CWVJGitHubActionsEKSDeployPolicy`** to both **`CWVJGitHubActionsEKSDeployDevRole`** and **`CWVJGitHubActionsEKSDeployProdRole`**. Each role can then use the AWS permissions defined in the shared policy when assumed by its respective GitHub Actions workflow.
+- Attach **`ybrGitHubActionsEKSDeployPolicy`** to both **`ybrGitHubActionsEKSDeployDevRole`** and **`ybrGitHubActionsEKSDeployProdRole`**. Each role can then use the AWS permissions defined in the shared policy when assumed by its respective GitHub Actions workflow.
 
 > **Production Insight:** Keep the **trust policy** and **permissions policy** separate. The trust policy defines *who can assume the role*, while the permissions policy defines *what the role can do in AWS*.
 
-- Keep both deployment roles separate from **`CWVJGitHubActionsECRPushRole`**, which publishes container images to ECR in Stage 8. The deployment roles only need to read published image metadata, not push images. This maintains **separation of responsibilities** and the **principle of least privilege**.
+- Keep both deployment roles separate from **`ybrGitHubActionsECRPushRole`**, which publishes container images to ECR in Stage 8. The deployment roles only need to read published image metadata, not push images. This maintains **separation of responsibilities** and the **principle of least privilege**.
 
 ---
 
@@ -5728,8 +5730,8 @@ We must configure how EKS recognizes each IAM role and maps it to a Kubernetes i
 
 We will create separate EKS access entries for our deployment roles and map them to distinct Kubernetes groups:
 
-- **DEV role:** `CWVJGitHubActionsEKSDeployDevRole` → `cwvj-github-actions-deployer-dev`
-- **PROD role:** `CWVJGitHubActionsEKSDeployProdRole` → `cwvj-github-actions-deployer-prod`
+- **DEV role:** `ybrGitHubActionsEKSDeployDevRole` → `ybr-github-actions-deployer-dev`
+- **PROD role:** `ybrGitHubActionsEKSDeployProdRole` → `ybr-github-actions-deployer-prod`
 
 This separation allows us to assign DEV permissions exclusively to the DEV group and PROD permissions exclusively to the PROD group. We will configure those permissions separately using `deployer-rbac.yaml`.
 
@@ -5757,7 +5759,7 @@ Amazon EKS supports two mechanisms for mapping IAM identities to Kubernetes iden
 Before creating access entries, we must verify that our cluster supports this mechanism. The **authentication mode** determines which methods EKS can use to map IAM identities to Kubernetes identities.
 
 1. Open the [Amazon EKS Console](https://console.aws.amazon.com/eks/home?region=ap-south-1#/clusters).
-2. Select `cwvj-mega-demo-eks`.
+2. Select `ybr-mega-demo-eks`.
 3. Open the **Access** tab and check the authentication mode.
 
 Our cluster uses **`API_AND_CONFIG_MAP`**, which supports both EKS access entries and the `aws-auth` ConfigMap. We can therefore create access entries without changing the existing cluster configuration.
@@ -5779,15 +5781,15 @@ We will create **two separate access entries** so that DEV and PROD use differen
 1. In the cluster's **Access** tab, open **Access entries** and click **Create access entry**.
 2. Create the DEV access entry with these values:
 
-   - **IAM principal ARN:** `arn:aws:iam::497613475050:role/CWVJGitHubActionsEKSDeployDevRole`
+   - **IAM principal ARN:** `arn:aws:iam::497613475050:role/ybrGitHubActionsEKSDeployDevRole`
    - **Type:** `Standard`
-   - **Kubernetes groups:** `cwvj-github-actions-deployer-dev`
+   - **Kubernetes groups:** `ybr-github-actions-deployer-dev`
 
 3. Repeat the process to create the PROD access entry:
 
-   - **IAM principal ARN:** `arn:aws:iam::497613475050:role/CWVJGitHubActionsEKSDeployProdRole`
+   - **IAM principal ARN:** `arn:aws:iam::497613475050:role/ybrGitHubActionsEKSDeployProdRole`
    - **Type:** `Standard`
-   - **Kubernetes groups:** `cwvj-github-actions-deployer-prod`
+   - **Kubernetes groups:** `ybr-github-actions-deployer-prod`
 
 4. Replace AWS account ID `497613475050` with your own account ID if you are using a different AWS account.
 5. Leave other optional settings at their defaults unless your environment requires otherwise, then create both access entries.
@@ -5802,7 +5804,7 @@ We use **separate Kubernetes groups** so that the DEV role can be granted permis
 
 > **Important:** Creating an access entry maps an IAM role to a Kubernetes group, but **does not grant Kubernetes permissions by itself**. The group names must match exactly in the corresponding RBAC configuration.
 
-At the end of this task, EKS will have separate access entries for `CWVJGitHubActionsEKSDeployDevRole` and `CWVJGitHubActionsEKSDeployProdRole`. We have established the identity mappings, but we still need to configure and validate their Kubernetes permissions before using them for deployments.
+At the end of this task, EKS will have separate access entries for `ybrGitHubActionsEKSDeployDevRole` and `ybrGitHubActionsEKSDeployProdRole`. We have established the identity mappings, but we still need to configure and validate their Kubernetes permissions before using them for deployments.
 
 ---
 
@@ -5826,7 +5828,7 @@ kubectl apply -f kubernetes/deployer-rbac.yaml
 
 # 3. Verify the namespaces and RBAC resources.
 kubectl get namespaces dev prod
-kubectl get clusterroles cwvj-github-actions-deployer-cluster-role
+kubectl get clusterroles ybr-github-actions-deployer-cluster-role
 kubectl get rolebindings -n dev
 kubectl get rolebindings -n prod
 ```
@@ -5849,22 +5851,22 @@ Use `kubectl auth can-i` to verify that each deployment group has the intended p
 # 1. Verify that the DEV deployment group can create deployments in DEV.
 kubectl auth can-i create deployments \
   --as=github-actions-deployer-dev-test \
-  --as-group=cwvj-github-actions-deployer-dev -n dev
+  --as-group=ybr-github-actions-deployer-dev -n dev
 
 # 2. Verify that the PROD deployment group can create deployments in PROD.
 kubectl auth can-i create deployments \
   --as=github-actions-deployer-prod-test \
-  --as-group=cwvj-github-actions-deployer-prod -n prod
+  --as-group=ybr-github-actions-deployer-prod -n prod
 
 # 3. Verify that the DEV deployment group cannot create deployments in PROD.
 kubectl auth can-i create deployments \
   --as=github-actions-deployer-dev-test \
-  --as-group=cwvj-github-actions-deployer-dev -n prod
+  --as-group=ybr-github-actions-deployer-dev -n prod
 
 # 4. Verify that the PROD deployment group cannot create deployments in DEV.
 kubectl auth can-i create deployments \
   --as=github-actions-deployer-prod-test \
-  --as-group=cwvj-github-actions-deployer-prod -n dev
+  --as-group=ybr-github-actions-deployer-prod -n dev
 ```
 
 **Expected results:**
@@ -5913,9 +5915,9 @@ We will use the following database configuration:
 
 | Component | Value |
 |---|---|
-| **RDS instance** | `cwvj-mega-postgres` |
-| **Database** | `cwvj_dev_db` |
-| **Application user** | `cwvj_dev_app_user` |
+| **RDS instance** | `ybr-mega-postgres` |
+| **Database** | `ybr_dev_db` |
+| **Application user** | `ybr_dev_app_user` |
 | **PostgreSQL port** | `5432` |
 
 We will connect to RDS using the **master account** to perform the initial database setup, then create a **dedicated application user** and configure the required **database and schema privileges**. The application will use this dedicated user rather than the **RDS master credentials**, following the principle of least privilege.
@@ -5930,7 +5932,7 @@ Connect to the RDS instance from your **EC2 instance** and execute the following
 # Replace the hostname, port, and username according to your RDS configuration.
 # This example uses postgres as the master username.
 psql \
-  --host=cwvj-mega-postgres.c7m8gq4y4w13.ap-south-1.rds.amazonaws.com \
+  --host=ybr-mega-postgres.c7m8gq4y4w13.ap-south-1.rds.amazonaws.com \
   --port=5432 \
   --username=postgres \
   --dbname=postgres \
@@ -5942,34 +5944,34 @@ psql \
 SELECT current_user;
 
 # 3. Create the DEV application user.
-CREATE ROLE cwvj_dev_app_user LOGIN;
+CREATE ROLE ybr_dev_app_user LOGIN;
 
 # 4. Set the application user's password securely.
 # Enter and confirm the password when prompted.
-\password cwvj_dev_app_user
+\password ybr_dev_app_user
 
 # 5. Temporarily grant the master user membership in the application role.
 # Replace postgres with the username returned by SELECT current_user, if different.
-GRANT cwvj_dev_app_user TO postgres;
+GRANT ybr_dev_app_user TO postgres;
 
 # 6. Create the DEV database and assign ownership to the application user.
-CREATE DATABASE cwvj_dev_db OWNER cwvj_dev_app_user;
+CREATE DATABASE ybr_dev_db OWNER ybr_dev_app_user;
 
 # 7. Remove the temporary role membership granted in Step 5.
-REVOKE cwvj_dev_app_user FROM postgres;
+REVOKE ybr_dev_app_user FROM postgres;
 
 # 8. Connect to the newly created DEV database.
-\connect cwvj_dev_db
+\connect ybr_dev_db
 
 # 9. Grant the privileges required for Flyway schema migrations.
-GRANT USAGE, CREATE ON SCHEMA public TO cwvj_dev_app_user;
+GRANT USAGE, CREATE ON SCHEMA public TO ybr_dev_app_user;
 
 # 10. Verify the database connection and database ownership.
 \conninfo
-\l cwvj_dev_db
+\l ybr_dev_db
 
 # 11. Verify that the application role exists and can log in.
-\du cwvj_dev_app_user
+\du ybr_dev_app_user
 
 # 12. Exit PostgreSQL.
 \q
@@ -5977,7 +5979,7 @@ GRANT USAGE, CREATE ON SCHEMA public TO cwvj_dev_app_user;
 
 > **Important:** Replace the **RDS hostname, port, and master username** with the values configured in your environment. If your master username differs from `postgres`, update the username in the `GRANT` and `REVOKE` commands as well. Set the **application password interactively** and **never commit it to Git**.
 
-**Expected outcome:** The DEV database `cwvj_dev_db` is created and owned by `cwvj_dev_app_user`. The application user has a **configured password** and the **required schema privileges for Flyway migrations**. We can now proceed to configure **connectivity between RDS and our EKS environment**.
+**Expected outcome:** The DEV database `ybr_dev_db` is created and owned by `ybr_dev_app_user`. The application user has a **configured password** and the **required schema privileges for Flyway migrations**. We can now proceed to configure **connectivity between RDS and our EKS environment**.
 
 ---
 
@@ -5985,7 +5987,7 @@ GRANT USAGE, CREATE ON SCHEMA public TO cwvj_dev_app_user;
 
 Our backend running on EKS needs to connect to PostgreSQL on RDS. We will update the **RDS security group's inbound rules** to allow traffic on port `5432` from the EKS node security group.
 
-1. Navigate to **EC2 → Security Groups** and select `cwvj-rds-sg`.
+1. Navigate to **EC2 → Security Groups** and select `ybr-rds-sg`.
 2. Under **Inbound rules**, click **Edit inbound rules → Add rule** and configure:
 
    | Setting | Value |
@@ -5994,7 +5996,7 @@ Our backend running on EKS needs to connect to PostgreSQL on RDS. We will update
    | Port | `5432` |
    | Source | EKS node security group |
 
-3. Select `eks-cluster-sg-cwvj-mega-demo-eks-1221592647` as the source and save the rule.
+3. Select `eks-cluster-sg-ybr-mega-demo-eks-1221592647` as the source and save the rule.
 
 > **Note:** Your EKS security group name may differ, particularly the numeric suffix. Identify the correct security group associated with your cluster before configuring the rule.
 
@@ -6102,13 +6104,13 @@ Our backend manifest defines two Kubernetes resources: a **Deployment** and a **
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: cwvj-backend
+  name: ybr-backend
   namespace: dev
   labels:
-    app.kubernetes.io/name: cwvj-mega-project
-    app.kubernetes.io/instance: cwvj-mega-project-dev
+    app.kubernetes.io/name: ybr-mega-project
+    app.kubernetes.io/instance: ybr-mega-project-dev
     app.kubernetes.io/component: backend
-    app.kubernetes.io/part-of: cwvj-mega-project
+    app.kubernetes.io/part-of: ybr-mega-project
     app.kubernetes.io/managed-by: github-actions
   annotations:
     description: "Spring Boot backend API"
@@ -6116,7 +6118,7 @@ metadata:
 
 - **`apiVersion: apps/v1`** specifies the Kubernetes API version used to create this resource.
 - **`kind: Deployment`** tells Kubernetes that we're creating a Deployment resource.
-- **`metadata.name` and `namespace`** identify the Deployment. We're creating `cwvj-backend` in the `dev` namespace.
+- **`metadata.name` and `namespace`** identify the Deployment. We're creating `ybr-backend` in the `dev` namespace.
 - **`labels`** attach key-value metadata to the resource. We use these labels to identify the application, its environment, and its component. They also help us organize and select Kubernetes resources.
 - **`annotations`** attach additional descriptive metadata to the resource. Unlike labels, annotations are not used for selecting resources.
 
@@ -6144,16 +6146,16 @@ spec:
   replicas: 2
   selector:
     matchLabels:
-      app.kubernetes.io/name: cwvj-mega-project
-      app.kubernetes.io/instance: cwvj-mega-project-dev
+      app.kubernetes.io/name: ybr-mega-project
+      app.kubernetes.io/instance: ybr-mega-project-dev
       app.kubernetes.io/component: backend
   template:
     metadata:
       labels:
-        app.kubernetes.io/name: cwvj-mega-project
-        app.kubernetes.io/instance: cwvj-mega-project-dev
+        app.kubernetes.io/name: ybr-mega-project
+        app.kubernetes.io/instance: ybr-mega-project-dev
         app.kubernetes.io/component: backend
-        app.kubernetes.io/part-of: cwvj-mega-project
+        app.kubernetes.io/part-of: ybr-mega-project
       annotations:
         description: "Spring Boot backend API"
 ```
@@ -6200,8 +6202,8 @@ topologySpreadConstraints:
     whenUnsatisfiable: DoNotSchedule
     labelSelector:
       matchLabels:
-        app.kubernetes.io/name: cwvj-mega-project
-        app.kubernetes.io/instance: cwvj-mega-project-dev
+        app.kubernetes.io/name: ybr-mega-project
+        app.kubernetes.io/instance: ybr-mega-project-dev
         app.kubernetes.io/component: backend
 ```
 
@@ -6237,7 +6239,7 @@ initContainers:
         timeout=300
         elapsed=0
 
-        until nc -z -w 2 cwvj-postgres 5432; do
+        until nc -z -w 2 ybr-postgres 5432; do
           if [ "$elapsed" -ge "$timeout" ]; then
             echo "PostgreSQL endpoint did not become reachable within 300 seconds"
             exit 1
@@ -6252,8 +6254,8 @@ initContainers:
 
 - **`initContainers`** defines containers that must complete successfully before the main application containers start. We use one init container to check whether PostgreSQL is reachable.
 - **`image: busybox:1.37.0`** uses a lightweight BusyBox image that provides the `nc` (netcat) utility required for our connectivity check.
-- **`command`** executes a shell script that repeatedly checks whether the `cwvj-postgres` endpoint is reachable on port `5432`.
-  - **`cwvj-postgres`** is the Kubernetes `ExternalName` Service defined in our `rds.yaml` manifest. It acts as a DNS alias pointing to our Amazon RDS PostgreSQL endpoint.
+- **`command`** executes a shell script that repeatedly checks whether the `ybr-postgres` endpoint is reachable on port `5432`.
+  - **`ybr-postgres`** is the Kubernetes `ExternalName` Service defined in our `rds.yaml` manifest. It acts as a DNS alias pointing to our Amazon RDS PostgreSQL endpoint.
   - **`nc -z -w 2`** attempts to establish a TCP connection to the PostgreSQL endpoint on port `5432`. This ensures the database endpoint is reachable before starting the backend container. **nc=Netcat**.
   - The script retries every five seconds for up to **300 seconds**. If the connection cannot be established within that time, the init container exits with an error, preventing the backend container from starting.
 
@@ -6355,7 +6357,7 @@ env:
   - name: SERVER_PORT
     value: "8080"
   - name: DB_URL
-    value: "jdbc:postgresql://cwvj-postgres:5432/__DB_NAME__"
+    value: "jdbc:postgresql://ybr-postgres:5432/__DB_NAME__"
   - name: DB_USER
     valueFrom:
       secretKeyRef:
@@ -6370,7 +6372,7 @@ env:
 
 - **`env`** defines the environment variables made available to the backend container.
 - **`SERVER_PORT`** specifies the port on which our Spring Boot application listens.
-- **`DB_URL`** defines the JDBC connection URL used by the application to connect to PostgreSQL. It uses the `cwvj-postgres` Kubernetes Service name and port `5432`, with `__DB_NAME__` replaced by the actual database name during deployment.
+- **`DB_URL`** defines the JDBC connection URL used by the application to connect to PostgreSQL. It uses the `ybr-postgres` Kubernetes Service name and port `5432`, with `__DB_NAME__` replaced by the actual database name during deployment.
 - **`DB_USER` and `DB_PASSWORD`** retrieve the database credentials from the Kubernetes Secret named `backend-db-secret`. The `secretKeyRef` field specifies which Secret and key to retrieve the values from. This avoids hardcoding database credentials in our manifest.
 
 ---
@@ -6491,13 +6493,13 @@ Our backend manifest also defines a Service. While the Deployment manages our Po
 apiVersion: v1
 kind: Service
 metadata:
-  name: cwvj-backend
+  name: ybr-backend
   namespace: dev
 spec:
   type: ClusterIP
   selector:
-    app.kubernetes.io/name: cwvj-mega-project
-    app.kubernetes.io/instance: cwvj-mega-project-dev
+    app.kubernetes.io/name: ybr-mega-project
+    app.kubernetes.io/instance: ybr-mega-project-dev
     app.kubernetes.io/component: backend
   ports:
     - name: http
@@ -6506,7 +6508,7 @@ spec:
       protocol: TCP
 ```
 
-- **`kind: Service`** tells Kubernetes that we're creating a Service resource named `cwvj-backend` in the `dev` namespace.
+- **`kind: Service`** tells Kubernetes that we're creating a Service resource named `ybr-backend` in the `dev` namespace.
 - **`type: ClusterIP`** creates an internal Service endpoint that can be accessed from within the Kubernetes cluster. This is appropriate for our backend because it is intended to receive traffic from other application components rather than being directly exposed externally.
 - **`selector`** identifies the backend Pods that this Service should send traffic to. Notice that these labels match the labels defined in our backend Deployment's Pod template.
 - **`port: 8080`** is the port exposed by the Service, while **`targetPort: http`** forwards traffic to the container port named `http` (8080). Kubernetes automatically distributes traffic across the matching ready Pods.
@@ -6523,19 +6525,19 @@ Our database is hosted on **Amazon RDS for PostgreSQL**, not inside the EKS clus
 apiVersion: v1
 kind: Service
 metadata:
-  name: cwvj-postgres
+  name: ybr-postgres
   namespace: dev
 spec:
   type: ExternalName
-  externalName: cwvj-mega-postgres.c7m8gq4y4w13.ap-south-1.rds.amazonaws.com
+  externalName: ybr-mega-postgres.c7m8gq4y4w13.ap-south-1.rds.amazonaws.com
 ```
 
-- **`kind: Service`** creates a Kubernetes Service named `cwvj-postgres` in the `dev` namespace.
+- **`kind: Service`** creates a Kubernetes Service named `ybr-postgres` in the `dev` namespace.
 - **`type: ExternalName`** configures the Service as a DNS alias for an external hostname.
   - Kubernetes DNS returns a **CNAME record** that points to the external hostname.
   - Unlike a `ClusterIP` Service, it does not create a virtual IP, select Pods, or proxy traffic. The connection is made directly to the external database endpoint after DNS resolution.
 - **`externalName`** specifies the actual Amazon RDS endpoint to which the alias points.
-- This allows our backend application to connect to PostgreSQL using `cwvj-postgres` rather than hardcoding the lengthy RDS endpoint in its database connection URL. The PostgreSQL port (`5432`) is specified separately in the application's JDBC URL.
+- This allows our backend application to connect to PostgreSQL using `ybr-postgres` rather than hardcoding the lengthy RDS endpoint in its database connection URL. The PostgreSQL port (`5432`) is specified separately in the application's JDBC URL.
 
 > **Production Insight – Decoupling Application Configuration from Infrastructure Endpoints:**
 >
@@ -6545,7 +6547,7 @@ spec:
 >
 > With our current approach, the backend continues connecting through the same internal DNS name:
 >
-> `jdbc:postgresql://cwvj-postgres:5432/<DB_NAME>`
+> `jdbc:postgresql://ybr-postgres:5432/<DB_NAME>`
 >
 > We only need to **update the `externalName` field in `rds.yaml`** to point to the new RDS endpoint and apply the updated Service manifest. The backend application configuration and container image can remain unchanged.
 >
@@ -6595,7 +6597,7 @@ Navigate to **GitHub Repository → Settings → Secrets and variables → Actio
 
 | Variable Name | Value |
 |---|---|
-| `EKS_CLUSTER_NAME` | `cwvj-mega-demo-eks` |
+| `EKS_CLUSTER_NAME` | `ybr-mega-demo-eks` |
 
 We keep this as a **repository-level variable** because our DEV and PROD workloads use the same EKS cluster.
 
@@ -6613,8 +6615,8 @@ Navigate to **GitHub Repository → Settings → Environments → dev → Enviro
 
 | Variable Name | Value |
 |---|---|
-| `DB_NAME` | `cwvj_dev_db` |
-| `AWS_EKS_DEPLOY_ROLE_ARN` | `arn:aws:iam::497613475050:role/CWVJGitHubActionsEKSDeployDevRole` |
+| `DB_NAME` | `ybr_dev_db` |
+| `AWS_EKS_DEPLOY_ROLE_ARN` | `arn:aws:iam::497613475050:role/ybrGitHubActionsEKSDeployDevRole` |
 
 Since our DEV deployment job references `environment: dev`, GitHub makes these environment variables available through the `vars` context.
 
@@ -6627,8 +6629,8 @@ We can reference them using:
 >
 > | Variable Name | PROD Value |
 > |---|---|
-> | `DB_NAME` | `cwvj_prod_db` |
-> | `AWS_EKS_DEPLOY_ROLE_ARN` | `arn:aws:iam::497613475050:role/CWVJGitHubActionsEKSDeployProdRole` |
+> | `DB_NAME` | `ybr_prod_db` |
+> | `AWS_EKS_DEPLOY_ROLE_ARN` | `arn:aws:iam::497613475050:role/ybrGitHubActionsEKSDeployProdRole` |
 >
 > This allows both deployment workflows to use the same variable references. GitHub supplies the appropriate values based on the environment declared by each job.
 
@@ -6664,12 +6666,12 @@ Our objective is to **separate CI from deployment** and reuse the container imag
 **File: `.github/workflows/02-deploy-dev.yaml`**
 
 ```yaml
-name: CWVJ Deploy | DEV
+name: ybr Deploy | DEV
 
 on:
   workflow_run:
     workflows:
-      - "CWVJ CI | Build, Scan and Publish"
+      - "ybr CI | Build, Scan and Publish"
     types:
       - completed
     branches:
@@ -6678,7 +6680,7 @@ on:
       - "hotfix/**"
 
 concurrency:
-  group: cwvj-deploy-dev
+  group: ybr-deploy-dev
   cancel-in-progress: false
 
 jobs:
@@ -6716,13 +6718,13 @@ jobs:
           SHORT_SHA="${CI_SHA::7}"
 
           BACKEND_DIGEST=$(aws ecr describe-images \
-            --repository-name cwvj-mega-backend \
+            --repository-name ybr-mega-backend \
             --filter tagStatus=TAGGED \
             --query "imageDetails[?imageTags[?ends_with(@, '-${SHORT_SHA}')]].imageDigest | [0]" \
             --output json | tr -d '"')
 
           FRONTEND_DIGEST=$(aws ecr describe-images \
-            --repository-name cwvj-mega-frontend \
+            --repository-name ybr-mega-frontend \
             --filter tagStatus=TAGGED \
             --query "imageDetails[?imageTags[?ends_with(@, '-${SHORT_SHA}')]].imageDigest | [0]" \
             --output json | tr -d '"')
@@ -6733,9 +6735,9 @@ jobs:
             exit 1
           fi
 
-          echo "BACKEND_IMAGE=${{ vars.AWS_ACCOUNT_ID }}.dkr.ecr.${{ vars.AWS_REGION }}.amazonaws.com/cwvj-mega-backend@${BACKEND_DIGEST}" >> "$GITHUB_ENV"
+          echo "BACKEND_IMAGE=${{ vars.AWS_ACCOUNT_ID }}.dkr.ecr.${{ vars.AWS_REGION }}.amazonaws.com/ybr-mega-backend@${BACKEND_DIGEST}" >> "$GITHUB_ENV"
 
-          echo "FRONTEND_IMAGE=${{ vars.AWS_ACCOUNT_ID }}.dkr.ecr.${{ vars.AWS_REGION }}.amazonaws.com/cwvj-mega-frontend@${FRONTEND_DIGEST}" >> "$GITHUB_ENV"
+          echo "FRONTEND_IMAGE=${{ vars.AWS_ACCOUNT_ID }}.dkr.ecr.${{ vars.AWS_REGION }}.amazonaws.com/ybr-mega-frontend@${FRONTEND_DIGEST}" >> "$GITHUB_ENV"
 
       - name: Configure kubectl
         run: |
@@ -6759,15 +6761,15 @@ jobs:
 
       - name: Wait for deployments
         run: |
-          kubectl rollout status deployment/cwvj-backend -n dev --timeout=5m
-          kubectl rollout status deployment/cwvj-frontend -n dev --timeout=5m
+          kubectl rollout status deployment/ybr-backend -n dev --timeout=5m
+          kubectl rollout status deployment/ybr-frontend -n dev --timeout=5m
 
       - name: Show deployed resources
         run: kubectl get deployments,pods,services -n dev -o wide
 
       - name: Smoke test DEV frontend
         run: |
-          kubectl port-forward -n dev service/cwvj-frontend 18080:80 &
+          kubectl port-forward -n dev service/ybr-frontend 18080:80 &
           PORT_FORWARD_PID=$!
           trap 'kill "$PORT_FORWARD_PID" 2>/dev/null || true' EXIT
 
@@ -6780,12 +6782,12 @@ jobs:
 #### Explanation
 
 ```yaml
-name: CWVJ Deploy | DEV
+name: ybr Deploy | DEV
 
 on:
   workflow_run:
     workflows:
-      - "CWVJ CI | Build, Scan and Publish"
+      - "ybr CI | Build, Scan and Publish"
     types:
       - completed
     branches:
@@ -6794,7 +6796,7 @@ on:
       - "hotfix/**"
 
 concurrency:
-  group: cwvj-deploy-dev
+  group: ybr-deploy-dev
   cancel-in-progress: false
 ```
 
@@ -6804,7 +6806,7 @@ concurrency:
 
   **What if we only specified `workflow_run` without the `workflows` filter?** The deployment workflow could be triggered by runs of **any workflow in the repository** that match the configured activity types and other filters. We explicitly restrict it to our CI workflow to avoid unrelated workflows triggering DEV deployments.
 
-- **`workflows`:** Identifies the upstream workflow to monitor. The name `CWVJ CI | Build, Scan and Publish` must match the `name` defined in our `01-ci.yaml` file.
+- **`workflows`:** Identifies the upstream workflow to monitor. The name `ybr CI | Build, Scan and Publish` must match the `name` defined in our `01-ci.yaml` file.
 - **`types: completed`:** Specifies the **activity type** that triggers this workflow. The `workflow_run` event supports three activity types: `requested`, `in_progress`, and `completed`. We use `completed` because deployment should only be considered after CI has finished, rather than while it is still running.
 
   **Reference:** [GitHub documentation – Events that trigger workflows (`workflow_run`)](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#workflow_run).
@@ -6818,10 +6820,10 @@ concurrency:
   > **Event Filters vs. Activity Types:** In `01-ci.yaml`, we use **event filters** such as `branches` and `paths` to determine which code pushes should trigger CI. Here, we use the `workflow_run` event with **activity types** (`types: completed`) to determine when the upstream workflow should trigger deployment. We also use `workflows` and `branches` to narrow down which upstream runs we want to process.
 
 - **`concurrency`:** Controls how multiple instances of this deployment workflow execute. We use it to ensure that DEV deployments do not run simultaneously and potentially interfere with one another.
-- **`group: cwvj-deploy-dev`:** Assigns all DEV deployment runs to the same concurrency group, ensuring they are subject to the same concurrency controls.
+- **`group: ybr-deploy-dev`:** Assigns all DEV deployment runs to the same concurrency group, ensuring they are subject to the same concurrency controls.
 - **`cancel-in-progress: false`:** Prevents a new deployment run from cancelling an already running deployment. This is important because interrupting a deployment midway could leave the environment in an unexpected state.
 
-> **Important – `workflow_run` and the Default Branch:** In our project, `CWVJ CI | Build, Scan and Publish` is the **upstream workflow**, while `CWVJ Deploy | DEV` is the **downstream workflow** triggered through `workflow_run`.
+> **Important – `workflow_run` and the Default Branch:** In our project, `ybr CI | Build, Scan and Publish` is the **upstream workflow**, while `ybr Deploy | DEV` is the **downstream workflow** triggered through `workflow_run`.
 >
 > GitHub requires the downstream workflow (`02-deploy-dev.yaml`) to exist on the repository's **default branch (`main`)** for the `workflow_run` event to trigger it.
 >
@@ -6969,13 +6971,13 @@ permissions:
     SHORT_SHA="${CI_SHA::7}"
 
     BACKEND_DIGEST=$(aws ecr describe-images \
-      --repository-name cwvj-mega-backend \
+      --repository-name ybr-mega-backend \
       --filter tagStatus=TAGGED \
       --query "imageDetails[?imageTags[?ends_with(@, '-${SHORT_SHA}')]].imageDigest | [0]" \
       --output json | tr -d '"')
 
     FRONTEND_DIGEST=$(aws ecr describe-images \
-      --repository-name cwvj-mega-frontend \
+      --repository-name ybr-mega-frontend \
       --filter tagStatus=TAGGED \
       --query "imageDetails[?imageTags[?ends_with(@, '-${SHORT_SHA}')]].imageDigest | [0]" \
       --output json | tr -d '"')
@@ -6986,9 +6988,9 @@ permissions:
       exit 1
     fi
 
-    echo "BACKEND_IMAGE=${{ vars.AWS_ACCOUNT_ID }}.dkr.ecr.${{ vars.AWS_REGION }}.amazonaws.com/cwvj-mega-backend@${BACKEND_DIGEST}" >> "$GITHUB_ENV"
+    echo "BACKEND_IMAGE=${{ vars.AWS_ACCOUNT_ID }}.dkr.ecr.${{ vars.AWS_REGION }}.amazonaws.com/ybr-mega-backend@${BACKEND_DIGEST}" >> "$GITHUB_ENV"
 
-    echo "FRONTEND_IMAGE=${{ vars.AWS_ACCOUNT_ID }}.dkr.ecr.${{ vars.AWS_REGION }}.amazonaws.com/cwvj-mega-frontend@${FRONTEND_DIGEST}" >> "$GITHUB_ENV"
+    echo "FRONTEND_IMAGE=${{ vars.AWS_ACCOUNT_ID }}.dkr.ecr.${{ vars.AWS_REGION }}.amazonaws.com/ybr-mega-frontend@${FRONTEND_DIGEST}" >> "$GITHUB_ENV"
 ```
 
 - **`env: CI_SHA: ${{ github.event.workflow_run.head_sha }}`:** Makes the **full commit SHA** associated with the completed CI run available to this step as an environment variable. We use a **step-level `env` block** to keep the GitHub Actions expression separate from the shell script, allowing us to reference the value using `$CI_SHA` rather than embedding `${{ }}` directly inside the script. This also follows GitHub's recommended security practice of passing potentially untrusted values through environment variables instead of interpolating them directly into shell commands. **Keeping it at the step level also limits its scope** to the step that needs it.
@@ -7014,7 +7016,7 @@ permissions:
 - **`vars.AWS_ACCOUNT_ID` and `vars.AWS_REGION`:** Retrieve the AWS account ID and region from GitHub Actions variables. Combined with the repository name and resolved digest, they form the complete ECR image reference.
 - **`GITHUB_ENV`:** We write the resolved backend and frontend image references to this special GitHub Actions environment file. Unlike the `env` block above, which makes an existing value available to the current step, writing to `GITHUB_ENV` makes **dynamically generated values available to subsequent steps in the same job**.
   > **Note:** `GITHUB_ENV` is a **special environment file provided by GitHub Actions**. Writing a `NAME=VALUE` entry to this file makes that environment variable available to **all subsequent steps in the same job**. It is useful for passing dynamically generated values between steps without having to repeat their definitions. The value is **not available in the step that writes it**, only in subsequent steps.
-  > echo "BACKEND_IMAGE=123456789.dkr.ecr.ap-south-1.amazonaws.com/cwvj-mega-backend@sha256:..." >> "$GITHUB_ENV"
+  > echo "BACKEND_IMAGE=123456789.dkr.ecr.ap-south-1.amazonaws.com/ybr-mega-backend@sha256:..." >> "$GITHUB_ENV"
 
   > **Note:** We could also use **step outputs (`GITHUB_OUTPUT`)** to pass these dynamically generated image references to subsequent steps instead of using `GITHUB_ENV`. Since we've already covered how to define and consume outputs in our CI workflow, I wanted to demonstrate another approach here.
   >
@@ -7023,7 +7025,7 @@ permissions:
 For example, a complete backend image reference follows this format:
 
 ```text
-ACCOUNT_ID.dkr.ecr.REGION.amazonaws.com/cwvj-mega-backend@sha256:...
+ACCOUNT_ID.dkr.ecr.REGION.amazonaws.com/ybr-mega-backend@sha256:...
 ```
 
 The actual account ID, region, and digest are populated by the workflow.
@@ -7068,7 +7070,7 @@ The actual account ID, region, and digest are populated by the workflow.
   >   "Sid": "DescribeEKSCluster",
   >   "Effect": "Allow",
   >   "Action": "eks:DescribeCluster",
-  >   "Resource": "arn:aws:eks:ap-south-1:497613475050:cluster/cwvj-mega-demo-eks"
+  >   "Resource": "arn:aws:eks:ap-south-1:497613475050:cluster/ybr-mega-demo-eks"
   > }
   > ```
   >
@@ -7082,7 +7084,7 @@ The actual account ID, region, and digest are populated by the workflow.
 - **Backend manifest:** Replaces `__BACKEND_IMAGE__` with the digest-based image reference resolved in the previous step, and `__DB_NAME__` with the database name from the DEV GitHub Environment.
 - **Frontend manifest:** Replaces `__FRONTEND_IMAGE__` with the corresponding digest-based frontend image reference.
 - **`${BACKEND_IMAGE}` and `${FRONTEND_IMAGE}`** are available because the previous step wrote these values to `GITHUB_ENV`. GitHub Actions makes them available as environment variables to subsequent steps in the same job.
-- **`${{ vars.DB_NAME }}`** resolves to `cwvj_dev_db` because this job references `environment: dev`. This allows the same deployment workflow to use environment-specific database configuration.
+- **`${{ vars.DB_NAME }}`** resolves to `ybr_dev_db` because this job references `environment: dev`. This allows the same deployment workflow to use environment-specific database configuration.
 
 > **Important:** These modifications happen only on the GitHub-hosted runner. They do not change or commit the original files in the repository. The database credentials remain in the `backend-db-secret` Kubernetes Secret created in Task 3. The workflow substitutes only the database name, not the username or password.
 
@@ -7096,8 +7098,8 @@ The actual account ID, region, and digest are populated by the workflow.
 
       - name: Wait for deployments
         run: |
-          kubectl rollout status deployment/cwvj-backend -n dev --timeout=5m
-          kubectl rollout status deployment/cwvj-frontend -n dev --timeout=5m
+          kubectl rollout status deployment/ybr-backend -n dev --timeout=5m
+          kubectl rollout status deployment/ybr-frontend -n dev --timeout=5m
 
       - name: Show deployed resources
         run: kubectl get deployments,pods,services -n dev -o wide
@@ -7118,7 +7120,7 @@ The actual account ID, region, and digest are populated by the workflow.
 ```yaml
       - name: Smoke test DEV frontend
         run: |
-          kubectl port-forward -n dev service/cwvj-frontend 18080:80 &
+          kubectl port-forward -n dev service/ybr-frontend 18080:80 &
           PORT_FORWARD_PID=$!
           trap 'kill "$PORT_FORWARD_PID" 2>/dev/null || true' EXIT
 
@@ -7129,7 +7131,7 @@ The actual account ID, region, and digest are populated by the workflow.
 ```
 
 - **`Smoke test DEV frontend`** identifies the step that performs a basic application-level connectivity check after the Kubernetes Deployments have completed their rollouts.
-- **`kubectl port-forward -n dev service/cwvj-frontend 18080:80`** establishes a temporary connection between **port 18080 on the GitHub-hosted runner** and **port 80 of the frontend Service** in the `dev` namespace. This allows the runner to access the frontend without exposing the Service publicly.
+- **`kubectl port-forward -n dev service/ybr-frontend 18080:80`** establishes a temporary connection between **port 18080 on the GitHub-hosted runner** and **port 80 of the frontend Service** in the `dev` namespace. This allows the runner to access the frontend without exposing the Service publicly.
 - **`&`** runs the port-forward command in the **background**, allowing the script to continue executing while the connection remains active.
 - **`PORT_FORWARD_PID=$!`** captures the process ID of the background port-forward command. We need this ID to terminate the process after the smoke test.
 - **`trap 'kill "$PORT_FORWARD_PID" 2>/dev/null || true' EXIT`:** Registers a **cleanup command** that executes when the shell exits, whether the step completes successfully or encounters a failure.
@@ -7175,7 +7177,7 @@ Create `.github/workflows/03-create-pr.yaml` using the `workflow_call` trigger. 
 **File:** `.github/workflows/03-create-pr.yaml`
 
 ```yaml
-name: CWVJ PR | Create Pull Request (Reusable)
+name: ybr PR | Create Pull Request (Reusable)
 
 on:
   workflow_call:
@@ -7222,7 +7224,7 @@ jobs:
 #### Explanation
 
 ```yaml
-name: CWVJ PR | Create Pull Request (Reusable)
+name: ybr PR | Create Pull Request (Reusable)
 
 on:
   workflow_call:
@@ -7524,9 +7526,9 @@ We will use the following database configuration:
 
 | Component | Value |
 |---|---|
-| **RDS instance** | `cwvj-mega-postgres` |
-| **Database** | `cwvj_prod_db` |
-| **Application user** | `cwvj_prod_app_user` |
+| **RDS instance** | `ybr-mega-postgres` |
+| **Database** | `ybr_prod_db` |
+| **Application user** | `ybr_prod_app_user` |
 | **PostgreSQL port** | `5432` |
 
 We will reuse the existing RDS instance but create a **separate PROD database and application user**. This ensures that production data remains isolated from DEV data and that each environment uses its own database credentials.
@@ -7543,7 +7545,7 @@ Connect to the RDS instance from your **EC2 instance** and execute the following
 # Replace the hostname, port, and username according to your RDS configuration.
 # This example uses postgres as the master username.
 psql \
-  --host=cwvj-mega-postgres.c7m8gq4y4w13.ap-south-1.rds.amazonaws.com \
+  --host=ybr-mega-postgres.c7m8gq4y4w13.ap-south-1.rds.amazonaws.com \
   --port=5432 \
   --username=postgres \
   --dbname=postgres \
@@ -7555,34 +7557,34 @@ psql \
 SELECT current_user;
 
 # 3. Create the PROD application user.
-CREATE ROLE cwvj_prod_app_user LOGIN;
+CREATE ROLE ybr_prod_app_user LOGIN;
 
 # 4. Set the application user's password securely.
 # Enter and confirm the password when prompted.
-\password cwvj_prod_app_user
+\password ybr_prod_app_user
 
 # 5. Temporarily grant the master user membership in the application role.
 # Replace postgres with the username returned by SELECT current_user, if different.
-GRANT cwvj_prod_app_user TO postgres;
+GRANT ybr_prod_app_user TO postgres;
 
 # 6. Create the PROD database and assign ownership to the application user.
-CREATE DATABASE cwvj_prod_db OWNER cwvj_prod_app_user;
+CREATE DATABASE ybr_prod_db OWNER ybr_prod_app_user;
 
 # 7. Remove the temporary role membership granted in Step 5.
-REVOKE cwvj_prod_app_user FROM postgres;
+REVOKE ybr_prod_app_user FROM postgres;
 
 # 8. Connect to the newly created PROD database.
-\connect cwvj_prod_db
+\connect ybr_prod_db
 
 # 9. Grant the privileges required for Flyway schema migrations.
-GRANT USAGE, CREATE ON SCHEMA public TO cwvj_prod_app_user;
+GRANT USAGE, CREATE ON SCHEMA public TO ybr_prod_app_user;
 
 # 10. Verify the database connection and database ownership.
 \conninfo
-\l cwvj_prod_db
+\l ybr_prod_db
 
 # 11. Verify that the application role exists and can log in.
-\du cwvj_prod_app_user
+\du ybr_prod_app_user
 
 # 12. Exit PostgreSQL.
 \q
@@ -7590,7 +7592,7 @@ GRANT USAGE, CREATE ON SCHEMA public TO cwvj_prod_app_user;
 
 > **Important:** Replace the **RDS hostname, port, and master username** with the values configured in your environment. If your master username differs from `postgres`, update the username in the `GRANT` and `REVOKE` commands as well. Set the **application password interactively** and **never commit it to Git**. Use a different password from the DEV application user.
 
-**Expected outcome:** The PROD database `cwvj_prod_db` is created and owned by `cwvj_prod_app_user`. The application user has a **configured password** and the **required schema privileges for Flyway migrations**. We can now proceed to configure **connectivity between RDS and our EKS environment**.
+**Expected outcome:** The PROD database `ybr_prod_db` is created and owned by `ybr_prod_app_user`. The application user has a **configured password** and the **required schema privileges for Flyway migrations**. We can now proceed to configure **connectivity between RDS and our EKS environment**.
 
 ---
 
@@ -7604,8 +7606,8 @@ Navigate to **GitHub Repository → Settings → Environments → prod → Envir
 
 | Variable Name | Value |
 |---|---|
-| `DB_NAME` | `cwvj_prod_db` |
-| `AWS_EKS_DEPLOY_ROLE_ARN` | `arn:aws:iam::497613475050:role/CWVJGitHubActionsEKSDeployProdRole` |
+| `DB_NAME` | `ybr_prod_db` |
+| `AWS_EKS_DEPLOY_ROLE_ARN` | `arn:aws:iam::497613475050:role/ybrGitHubActionsEKSDeployProdRole` |
 
 Since our PROD deployment job references `environment: prod`, GitHub makes these variables available through the `vars` context.
 
@@ -7631,7 +7633,7 @@ We will use the `prod` GitHub Environment to introduce an independent production
 **File:** `.github/workflows/04-deploy-prod.yaml`
 
 ```yaml
-name: CWVJ Deploy | PROD
+name: ybr Deploy | PROD
 
 on:
   pull_request:
@@ -7641,7 +7643,7 @@ on:
       - main
 
 concurrency:
-  group: cwvj-deploy-prod
+  group: ybr-deploy-prod
   cancel-in-progress: false
 
 jobs:
@@ -7683,13 +7685,13 @@ jobs:
           SHORT_SHA="${CI_SHA::7}"
 
           BACKEND_DIGEST=$(aws ecr describe-images \
-            --repository-name cwvj-mega-backend \
+            --repository-name ybr-mega-backend \
             --filter tagStatus=TAGGED \
             --query "imageDetails[?imageTags[?ends_with(@, '-${SHORT_SHA}')]].imageDigest | [0]" \
             --output json | tr -d '"')
 
           FRONTEND_DIGEST=$(aws ecr describe-images \
-            --repository-name cwvj-mega-frontend \
+            --repository-name ybr-mega-frontend \
             --filter tagStatus=TAGGED \
             --query "imageDetails[?imageTags[?ends_with(@, '-${SHORT_SHA}')]].imageDigest | [0]" \
             --output json | tr -d '"')
@@ -7700,8 +7702,8 @@ jobs:
             exit 1
           fi
 
-          echo "BACKEND_IMAGE=${{ vars.AWS_ACCOUNT_ID }}.dkr.ecr.${{ vars.AWS_REGION }}.amazonaws.com/cwvj-mega-backend@${BACKEND_DIGEST}" >> "$GITHUB_ENV"
-          echo "FRONTEND_IMAGE=${{ vars.AWS_ACCOUNT_ID }}.dkr.ecr.${{ vars.AWS_REGION }}.amazonaws.com/cwvj-mega-frontend@${FRONTEND_DIGEST}" >> "$GITHUB_ENV"
+          echo "BACKEND_IMAGE=${{ vars.AWS_ACCOUNT_ID }}.dkr.ecr.${{ vars.AWS_REGION }}.amazonaws.com/ybr-mega-backend@${BACKEND_DIGEST}" >> "$GITHUB_ENV"
+          echo "FRONTEND_IMAGE=${{ vars.AWS_ACCOUNT_ID }}.dkr.ecr.${{ vars.AWS_REGION }}.amazonaws.com/ybr-mega-frontend@${FRONTEND_DIGEST}" >> "$GITHUB_ENV"
 
       - name: Configure kubectl
         run: |
@@ -7725,15 +7727,15 @@ jobs:
 
       - name: Wait for deployments
         run: |
-          kubectl rollout status deployment/cwvj-backend -n prod --timeout=5m
-          kubectl rollout status deployment/cwvj-frontend -n prod --timeout=5m
+          kubectl rollout status deployment/ybr-backend -n prod --timeout=5m
+          kubectl rollout status deployment/ybr-frontend -n prod --timeout=5m
 
       - name: Show deployed resources
         run: kubectl get deployments,pods,services -n prod -o wide
 
       - name: Smoke test PROD frontend
         run: |
-          kubectl port-forward -n prod service/cwvj-frontend 18080:80 &
+          kubectl port-forward -n prod service/ybr-frontend 18080:80 &
           PORT_FORWARD_PID=$!
           trap 'kill "$PORT_FORWARD_PID" 2>/dev/null || true' EXIT
 
@@ -7746,7 +7748,7 @@ jobs:
 #### Explanation
 
 ```yaml
-name: CWVJ Deploy | PROD
+name: ybr Deploy | PROD
 
 on:
   pull_request:
@@ -7756,7 +7758,7 @@ on:
       - main
 
 concurrency:
-  group: cwvj-deploy-prod
+  group: ybr-deploy-prod
   cancel-in-progress: false
 ```
 
@@ -7768,7 +7770,7 @@ concurrency:
 
 - **`branches: main`** restricts the trigger to Pull Requests whose **target branch is `main`**. This ensures that closing or merging Pull Requests targeting other branches does not initiate our production deployment workflow.
 
-- **`concurrency`**, **`group`**, and **`cancel-in-progress`** work exactly as explained in the DEV deployment workflow. The only difference is that we use a separate concurrency group, `cwvj-deploy-prod`, to manage production deployments independently.
+- **`concurrency`**, **`group`**, and **`cancel-in-progress`** work exactly as explained in the DEV deployment workflow. The only difference is that we use a separate concurrency group, `ybr-deploy-prod`, to manage production deployments independently.
 
   > **Production Insight:** Production deployments should not overlap or be interrupted unnecessarily. We use a dedicated concurrency group to control execution and allow an active deployment to finish before another one starts. Remember that GitHub's default concurrency behaviour still permits only **one running and one pending run** in a group. A newer pending run can replace an older pending run.
 
@@ -7936,13 +7938,13 @@ The important difference is the IAM role we assume.
     SHORT_SHA="${CI_SHA::7}"
 
     BACKEND_DIGEST=$(aws ecr describe-images \
-      --repository-name cwvj-mega-backend \
+      --repository-name ybr-mega-backend \
       --filter tagStatus=TAGGED \
       --query "imageDetails[?imageTags[?ends_with(@, '-${SHORT_SHA}')]].imageDigest | [0]" \
       --output json | tr -d '"')
 
     FRONTEND_DIGEST=$(aws ecr describe-images \
-      --repository-name cwvj-mega-frontend \
+      --repository-name ybr-mega-frontend \
       --filter tagStatus=TAGGED \
       --query "imageDetails[?imageTags[?ends_with(@, '-${SHORT_SHA}')]].imageDigest | [0]" \
       --output json | tr -d '"')
@@ -7953,9 +7955,9 @@ The important difference is the IAM role we assume.
       exit 1
     fi
 
-    echo "BACKEND_IMAGE=${{ vars.AWS_ACCOUNT_ID }}.dkr.ecr.${{ vars.AWS_REGION }}.amazonaws.com/cwvj-mega-backend@${BACKEND_DIGEST}" >> "$GITHUB_ENV"
+    echo "BACKEND_IMAGE=${{ vars.AWS_ACCOUNT_ID }}.dkr.ecr.${{ vars.AWS_REGION }}.amazonaws.com/ybr-mega-backend@${BACKEND_DIGEST}" >> "$GITHUB_ENV"
 
-    echo "FRONTEND_IMAGE=${{ vars.AWS_ACCOUNT_ID }}.dkr.ecr.${{ vars.AWS_REGION }}.amazonaws.com/cwvj-mega-frontend@${FRONTEND_DIGEST}" >> "$GITHUB_ENV"
+    echo "FRONTEND_IMAGE=${{ vars.AWS_ACCOUNT_ID }}.dkr.ecr.${{ vars.AWS_REGION }}.amazonaws.com/ybr-mega-frontend@${FRONTEND_DIGEST}" >> "$GITHUB_ENV"
 ```
 
 The image resolution process, ECR commands, JMESPath expressions, digest validation, and use of `GITHUB_ENV` have already been explained in the DEV deployment workflow.
@@ -8023,7 +8025,7 @@ The important difference is the **environment-specific configuration and manifes
 
 - **`${BACKEND_IMAGE}` and `${FRONTEND_IMAGE}`** contain the immutable image references resolved from ECR in the previous step.
 
-- **`${{ vars.DB_NAME }}`** retrieves the database name associated with the PROD GitHub Environment. In our configuration, this resolves to `cwvj_prod_db`.
+- **`${{ vars.DB_NAME }}`** retrieves the database name associated with the PROD GitHub Environment. In our configuration, this resolves to `ybr_prod_db`.
 
   Since this job references `environment: prod`, GitHub Actions provides the variables configured for that environment.
 
@@ -8039,8 +8041,8 @@ The important difference is the **environment-specific configuration and manifes
 
 - name: Wait for deployments
   run: |
-    kubectl rollout status deployment/cwvj-backend -n prod --timeout=5m
-    kubectl rollout status deployment/cwvj-frontend -n prod --timeout=5m
+    kubectl rollout status deployment/ybr-backend -n prod --timeout=5m
+    kubectl rollout status deployment/ybr-frontend -n prod --timeout=5m
 
 - name: Show deployed resources
   run: kubectl get deployments,pods,services -n prod -o wide
@@ -8063,7 +8065,7 @@ The differences are limited to the **environment-specific manifest directory and
 ```yaml
 - name: Smoke test PROD frontend
   run: |
-    kubectl port-forward -n prod service/cwvj-frontend 18080:80 &
+    kubectl port-forward -n prod service/ybr-frontend 18080:80 &
     PORT_FORWARD_PID=$!
     trap 'kill "$PORT_FORWARD_PID" 2>/dev/null || true' EXIT
 
@@ -8297,7 +8299,7 @@ After pushing the feature branch:
 2. Navigate to the **Actions** tab.
 3. Locate the workflow runs associated with the latest push.
 
-You should observe that only our **`CWVJ CI | Build, Scan and Publish`** workflow executes. The DEV deployment workflow will not run, even though its YAML file is present in our feature branch.
+You should observe that only our **`ybr CI | Build, Scan and Publish`** workflow executes. The DEV deployment workflow will not run, even though its YAML file is present in our feature branch.
 
 This is expected behaviour. Let's understand why.
 
@@ -8305,7 +8307,7 @@ This is expected behaviour. Let's understand why.
 
 #### 3.3 Why Are the Other Workflows Not Visible?
 
-Currently, the **Actions** tab shows only `CWVJ CI | Build, Scan and Publish` because it is the only workflow we have added to `main`. The remaining workflows are still on `feature/initial-ci`.
+Currently, the **Actions** tab shows only `ybr CI | Build, Scan and Publish` because it is the only workflow we have added to `main`. The remaining workflows are still on `feature/initial-ci`.
 
 - **DEV deployment (`02-deploy-dev.yaml`):** Uses `workflow_run`, which requires the downstream workflow file to exist on the **default branch (`main`)** before it can be triggered.
 - **Reusable PR (`03-create-pr.yaml`):** Uses `workflow_call` and is not triggered independently. It runs only when called by the DEV deployment workflow. Since the DEV workflow is not running yet, this workflow is not being called either.
@@ -8424,7 +8426,7 @@ Our CI workflow uses both **branch filters and path filters**. Therefore, the ne
 
 After pushing the new commit, the CI workflow completed successfully and triggered our DEV deployment workflow. However, the **Deploy to DEV** job failed.
 
-1. Navigate to **Actions** in GitHub and open the failed `CWVJ Deploy | DEV` run.
+1. Navigate to **Actions** in GitHub and open the failed `ybr Deploy | DEV` run.
 
 2. Under **Annotations**, you will find the following error:
 
@@ -8513,7 +8515,7 @@ Once the production deployment is approved through the `prod` GitHub Environment
 #### 5.1 Verify the Deployment in GitHub Actions
 
 1. Navigate to the repository's **Actions** tab.
-2. Open the latest `CWVJ Deploy | PROD` workflow run.
+2. Open the latest `ybr Deploy | PROD` workflow run.
 3. Verify that the deployment completed successfully, including both rollout checks and the automated frontend smoke test.
 4. Review the logs to confirm that the backend and frontend images were retrieved from ECR using their **immutable digests**.
 
@@ -8541,13 +8543,13 @@ kubectl get deployments,pods,services -n prod -o wide
 3. **Verify Frontend Service and NodePort:** Check the frontend Service and its NodePort configuration:
 
    ```bash
-   kubectl get service cwvj-frontend -n prod -o wide
-   kubectl get endpoints cwvj-frontend -n prod
+   kubectl get service ybr-frontend -n prod -o wide
+   kubectl get endpoints ybr-frontend -n prod
    ```
 
    Confirm that the frontend Service is of type `NodePort`, exposes port **30081 (PROD)**, and has healthy endpoints associated with the frontend Pods.
 
-4. **Configure Worker Node Security Group:** Identify the **public IP address** of any accessible EKS worker node from the Amazon EC2 console. Locate the security group associated with the EKS worker nodes (typically named `eks-cluster-sg-cwvj-mega-demo-eks-1221592647`).
+4. **Configure Worker Node Security Group:** Identify the **public IP address** of any accessible EKS worker node from the Amazon EC2 console. Locate the security group associated with the EKS worker nodes (typically named `eks-cluster-sg-ybr-mega-demo-eks-1221592647`).
 
    Under **Inbound rules**, allow the following **TCP ports**:
 
@@ -8575,7 +8577,7 @@ kubectl get deployments,pods,services -n prod -o wide
 7. **Inspect Backend Logs:** Finally, inspect the backend logs for any application or database connectivity errors:
 
    ```bash
-   kubectl logs deployment/cwvj-backend -n prod --tail=50
+   kubectl logs deployment/ybr-backend -n prod --tail=50
    ```
 
 > **Expected Outcome:** The PROD workflow completes successfully, the application is running in the `prod` namespace, and the **same immutable container images** used in DEV are deployed to production. The frontend application is accessible through the **NodePort Service**, backend connectivity is established, and database operations are successfully verified through end-to-end CRUD testing.
